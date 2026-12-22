@@ -3,6 +3,7 @@ description: Request an open source iOS app for the store
 title: "Add app: "
 labels: [add-app]
 body:
+  # scripts/store.py reads the answers by label.
   - type: input
     id: repository
     attributes:
@@ -11,7 +12,14 @@ body:
       placeholder: https://github.com/owner/repo
     validations:
       required: true
-  - type: textarea
-    id: reason
+  - type: dropdown
+    id: category
     attributes:
-      label: What does the app do?
+      label: Category
+      description: Leave empty for utilities.
+      options: [developer, entertainment, games, lifestyle, photo-video, social, utilities, other]
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Shown before the description in the store, up to 300 characters. Leave empty to use the introduction of the README.

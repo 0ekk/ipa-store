@@ -11,6 +11,7 @@ Uses only the standard library and the gh CLI.
 import argparse
 import datetime as dt
 import hashlib
+import html
 import json
 import os
 import plistlib
@@ -31,6 +32,7 @@ FAILED = ROOT / "failed-builds.json"
 SELF = os.environ.get("GITHUB_REPOSITORY", "0ekk/ipa-store")
 KEEP = 5  # versions kept per channel
 REPO = r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9._-]+"
+CATEGORIES = ["developer", "entertainment", "games", "lifestyle", "photo-video", "social", "utilities", "other"]
 OTHER_PLATFORM = re.compile(r"tvos|macos|watchos|visionos|xros|simulator", re.I)
 
 
@@ -188,7 +190,7 @@ def is_hosted(version):
 # --- Source generation ------------------------------------------------------
 
 def load_config():
-    return tomllib.loads(CONFIG.read_text())["app"]
+    return tomllib.loads(CONFIG.read_text()).get("app", [])
 
 
 def load_json(path, default):
@@ -223,13 +225,39 @@ def slug(repo):
     return repo.replace("/", ".")
 
 
-def icon_url(repo):
-    tree = api(f"repos/{repo}/git/trees/HEAD?recursive=1")["tree"]
-    icons = [f for f in tree if re.search(r"AppIcon[^/]*\.appiconset/(?![^/]*mac)[^/]+\.png$", f["path"], re.I)]
-    if icons:
-        path = max(icons, key=lambda f: f["size"])["path"]
-        return f"https://raw.githubusercontent.com/{repo}/HEAD/{quote(path)}"
-    return f"https://github.com/{repo.split('/')[0]}.png"
+def icon_url(repo, tree=None):
+    """Return the largest icon of the best kind in the repository, or the owner's avatar."""
+    tree = tree or api(f"repos/{repo}/git/trees/HEAD?recursive=1")["tree"]
+    owner, name = repo.split("/")
+    for pattern in (r"AppIcon[^/]*\.appiconset/(?![^/]*mac)[^/]+\.png$",
+                    r"(^|/)(app[-_ ]?)?(icon|logo)[-_ ]?\d*\.png$",
+                    rf"(^|/){re.escape(name)}([-_ ]?(icon|logo))?\.png$"):
+        icons = [f for f in tree if f["type"] == "blob" and re.search(pattern, f["path"], re.I)]
+        if icons:
+            # Prefer the main icon over alternates, and the light one over dark or tinted variants.
+            path = max(icons, key=lambda f: ("/AppIcon.appiconset/" in f["path"],
+                                             not re.search("dark|tinted", f["path"], re.I), f["size"]))["path"]
+            return f"https://raw.githubusercontent.com/{repo}/HEAD/{quote(path)}"
+    return f"https://github.com/{owner}.png"
+
+
+def readme_intro(repo):
+    """Return the first paragraph of prose in the README, without markup."""
+    try:
+        text = run("gh", "api", f"repos/{repo}/readme", "-H", "Accept: application/vnd.github.raw")
+    except StoreError:
+        return ""
+    text = re.sub(r"(?s)```.*?```|<!--.*?-->|<(table|picture|details|h[1-6])\b.*?</\1>", "", text)
+    for block in re.split(r"\n\s*\n", text):
+        if re.match(r"\s*(#|\||[-*+] |\d+\. |---|===)|.*\n[-=]{3,}\s*$", block):
+            continue  # heading, table, list or rule
+        block = re.sub(r"!\[[^\]]*\](\([^)]*\)|\[[^\]]*\])", "", block)  # images and badges
+        block = re.sub(r"\[([^\]]*)\](\([^)]*\)|\[[^\]]*\])", r"\1", block)  # keep the text of links
+        block = re.sub(r"<[^>]+>|\*+|`|(?m:^\s*>\s?)|\[!\w+\]", "", block)
+        block = html.unescape(" ".join(block.split()))
+        if len(block) >= 25 and "·" not in block and " | " not in block:  # not a navigation line
+            return block
+    return ""
 
 
 def update_app(app, previous, build, ipa, work, dry_run):
@@ -430,8 +458,37 @@ def code(value):
     return "`" + re.sub(r"[`\r\n]", " ", str(value))[:200] + "`"
 
 
+def parse_form(body):
+    """Return the answers of the issue form by label. GitHub writes _No response_ for an empty one."""
+    fields = re.findall(r"### (.+?)\n\n(.*?)(?=\n\n### |\Z)", body.replace("\r\n", "\n"), re.S)
+    return {label: value.strip() for label, value in fields if value.strip() != "_No response_"}
+
+
+def one_line(text, limit=300):
+    text = " ".join("".join(c if c.isprintable() else " " for c in text).split())
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def config_block(app):
+    # A JSON string is a valid TOML string because one_line removed the control characters.
+    return "[[app]]\n" + "\n".join(f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in app.items())
+
+
+def suggest_config(repo, description, form, tree):
+    """Fill in the optional keys from the form, the README and the repository files."""
+    app = {"repo": repo}
+    note = one_line(form.get("Note", "") or readme_intro(repo))
+    known = one_line(description or "").lower()
+    if note and note.lower() not in known and not (known and known in note.lower()):
+        app["note"] = note
+    app["icon"] = icon_url(repo, tree)
+    if form.get("Category") in CATEGORIES:
+        app["category"] = form["Category"]
+    return app
+
+
 def check(body):
-    """Return the comment for a request. Only an acceptable request gets the repo marker."""
+    """Return the comment for a request. An acceptable one starts with the lines /approve adds to apps.toml."""
     repo = parse_repo(body)
     if not repo:
         return "No GitHub repository link found. Please open a new request."
@@ -447,6 +504,7 @@ def check(body):
 
     lines = [f"- Repository: {code(repo)}", f"- License: {code((details['license'] or {}).get('spdx_id', 'none'))}"]
     picked = pick_releases(list_releases(repo))
+    tree = api(f"repos/{repo}/git/trees/HEAD?recursive=1")["tree"]
     if picked:
         release, asset = picked[0]
         with tempfile.TemporaryDirectory() as work:
@@ -467,23 +525,25 @@ def check(body):
             lines.append(f"- Other IPAs in the release: {code(', '.join(others))}. "
                          "Set `asset` in `apps.toml` to use one of them.")
     else:
-        tree = api(f"repos/{repo}/git/trees/HEAD?recursive=1")["tree"]
         projects = [f["path"] for f in tree
                     if re.search(r"\.xcodeproj/project\.(pbxproj|xcproj)$|(^|/)project\.yml$", f["path"])]
         lines.append(f"- IPA: none published, it will be built from {code(projects[0])}" if projects else
                      f"- IPA: none published and no Xcode project found. "
                      f"Add `builds/{slug(repo)}.sh` before approving.")
-    return "\n".join([f"<!-- repo: {repo} -->", *lines, "", "The owner can accept this with `/approve`."])
+    app = suggest_config(repo, details["description"], parse_form(body), tree)
+    return "\n".join(["```toml", config_block(app), "```", f'<img src="{app["icon"]}" width="64" alt="Icon">', "",
+                      *lines, "", "The owner can edit the block above, then accept it with `/approve`."])
 
 
 def add(comment):
-    match = re.match(rf"<!-- repo: ({REPO}) -->", comment)
-    if not match:
-        raise StoreError("the first bot comment does not name an accepted repository")
-    repo = match.group(1)
+    match = re.match(r"```toml\n(.*?)\n```", comment.replace("\r\n", "\n"), re.S)
+    apps = tomllib.loads(match.group(1)).get("app", []) if match else []
+    if len(apps) != 1 or not re.fullmatch(REPO, apps[0].get("repo", "")):
+        raise StoreError("the first bot comment does not contain an accepted app")
+    app, repo = apps[0], apps[0]["repo"]
     if repo.lower() not in (app["repo"].lower() for app in load_config()):
         with CONFIG.open("a") as config:
-            config.write(f'\n[[app]]\nrepo = "{repo}"\n')
+            config.write(f"\n{config_block(app)}\n")
     set_output("repo", repo)
 
 

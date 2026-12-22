@@ -23,7 +23,7 @@ The source contains an 18+ app (HentaiPark).
 
 ## Add an app
 
-**Anyone:** open an [Add an app](https://github.com/0ekk/ipa-store/issues/new?template=add-app.yml) issue with a GitHub repository link. A bot replies with what it found. The app is added when the owner comments `/approve`.
+**Anyone:** open an [Add an app](https://github.com/0ekk/ipa-store/issues/new?template=add-app.yml) issue with a GitHub repository link. The category and a note are optional. A bot replies with the lines it would add to `apps.toml`: the icon comes from the repository, and an empty note is filled from the introduction of the README. The owner can edit that comment and then accept it with `/approve`.
 
 **Owner:** add two lines to [`apps.toml`](apps.toml) and push.
 
@@ -32,7 +32,7 @@ The source contains an 18+ app (HentaiPark).
 repo = "owner/repo"
 ```
 
-The name, version, bundle identifier, permissions and icon are read from the IPA and the repository. The optional keys are listed at the top of `apps.toml`.
+The name, version, bundle identifier, permissions and icon are read from the IPA and the repository. A note is added only for requests. The optional keys are listed at the top of `apps.toml`.
 
 ### Apps without an IPA
 

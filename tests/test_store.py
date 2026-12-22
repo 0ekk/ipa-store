@@ -83,17 +83,51 @@ class StoreTest(unittest.TestCase):
                                "https://gitlab.com/a/b": None, "https://github.com/a/$(id)": None}.items():
             self.assertEqual(store.parse_repo(text), expected, text)
 
-    def test_add_needs_the_marker_at_the_start(self):
+    def test_add_writes_the_block_at_the_start_of_the_comment(self):
+        def comment(repo):
+            return f'```toml\n[[app]]\nrepo = "{repo}"\nnote = "x"\n```\nrest'
+
         with tempfile.TemporaryDirectory() as directory:
             config = Path(directory) / "apps.toml"
             config.write_text('[[app]]\nrepo = "a/b"\n')
             with mock.patch.object(store, "CONFIG", config):
-                for comment in ("text <!-- repo: c/d -->", '<!-- repo: c/d"\nx -->', ""):
+                for refused in ("text\n" + comment("c/d"), comment("not a repo"), "already in the store", ""):
                     with self.assertRaises(store.StoreError):
-                        store.add(comment)
-                store.add("<!-- repo: c/d -->\nrest")
-                store.add("<!-- repo: C/D -->\nrest")
-                self.assertEqual([app["repo"] for app in store.load_config()], ["a/b", "c/d"])
+                        store.add(refused)
+                store.add(comment("c/d").replace("\n", "\r\n"))
+                store.add(comment("C/D"))
+                self.assertEqual(store.load_config(), [{"repo": "a/b"}, {"repo": "c/d", "note": "x"}])
+
+    def test_suggested_config_survives_hostile_answers(self):
+        form = store.parse_form("### GitHub repository\r\n\r\nhttps://github.com/a/b\r\n\r\n### Category\r\n\r\ngames"
+                                '\r\n\r\n### Note\r\n\r\nSay "hi" \\ 你好\x7f 🎮\r\n```\r\n[[app]]\r\nrepo = "x/y"')
+        app = store.suggest_config("a/b", "", form, [{"type": "blob", "path": "logo.png", "size": 1}])
+        self.assertEqual(app, {"repo": "a/b", "note": 'Say "hi" \\ 你好 🎮 ``` [[app]] repo = "x/y"', "category": "games",
+                               "icon": "https://raw.githubusercontent.com/a/b/HEAD/logo.png"})
+        with tempfile.TemporaryDirectory() as directory:
+            config = Path(directory) / "apps.toml"
+            config.write_text("")
+            with mock.patch.object(store, "CONFIG", config):
+                store.add(f"```toml\n{store.config_block(app)}\n```\nrest")
+                self.assertEqual(store.load_config(), [app])
+
+    def test_empty_answers_fall_back_to_the_readme(self):
+        readme = ("<h1>App</h1>\n\n[![Badge](a)](b)\n\n# Title\n\n- a list that is long enough to count\n\n"
+                  "> **App** is a [small](https://x) tool that &amp; does things.\n")
+        form = store.parse_form("### Category\n\n_No response_\n\n### Note\n\n_No response_")
+        self.assertEqual(form, {})
+        with mock.patch.object(store, "run", return_value=readme):
+            app = store.suggest_config("a/b", "An app", form, [{"type": "blob", "path": "x", "size": 1}])
+            self.assertEqual(app, {"repo": "a/b", "note": "App is a small tool that & does things.",
+                                   "icon": "https://github.com/a.png"})
+            self.assertNotIn("note", store.suggest_config("a/b", "is a small tool", form, [{"type": "tree"}]))
+
+    def test_icon_prefers_the_main_light_icon(self):
+        paths = ["A.xcassets/AppIconAlternate.appiconset/a.png", "A.xcassets/AppIcon.appiconset/Dark.png",
+                 "A.xcassets/AppIcon.appiconset/Light.png", "A.xcassets/AppIcon.appiconset/Mac.png", "docs/icon.png"]
+        tree = [{"type": "blob", "path": p, "size": 100 - i if "Light" not in p else 1} for i, p in enumerate(paths)]
+        self.assertTrue(store.icon_url("a/b", tree).endswith("/AppIcon.appiconset/Light.png"))
+        self.assertTrue(store.icon_url("a/b", tree[-1:]).endswith("/docs/icon.png"))
 
     def test_untrusted_text_cannot_leave_the_code_span(self):
         self.assertEqual(store.code("`@owner\n# x"), "` @owner # x`")
