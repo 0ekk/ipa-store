@@ -1,0 +1,428 @@
+{
+  "name": "IPA Store",
+  "identifier": "io.github.0ekk.ipa-store",
+  "subtitle": "Open source iOS apps, updated automatically",
+  "description": "Tracks the latest IPA of each app and builds it from source when upstream publishes none.",
+  "iconURL": "https://github.com/0ekk.png",
+  "website": "https://github.com/0ekk/ipa-store",
+  "apps": [
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "localizedDescription": "Reported not to work inside LiveContainer: install it with SideStore.\n\niOS accessory-level location simulator(Virtual Accessory GPS) \n\nSource code: https://github.com/copymuse/iReloc",
+      "iconURL": "https://raw.githubusercontent.com/copymuse/iReloc/HEAD/docs/icon.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "10",
+          "date": "2026-12-10T12:20:10Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "sha256": "4e2f6de6094b714fdfedfa8fe96e727113119e69827262a8657aa75ea6bff8b3",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "1.1.0",
+            "asset": 860295091,
+            "prerelease": false
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Used during location injection to keep iReloc active in the background and prevent system suspension from dropping the simulated location.",
+          "NSLocationWhenInUseUsageDescription": "Used during location injection to keep iReloc running in the background and trigger system Location Services subscription."
+        }
+      },
+      "upstream": "copymuse/iReloc"
+    },
+    {
+      "name": "HentaiPark",
+      "bundleIdentifier": "com.hentaipark.hentaiPark",
+      "developerName": "twobirdsfly",
+      "localizedDescription": "18+ only: adult content.\n\n跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls\n\nSource code: https://github.com/twobirdsfly/Hentai-Park",
+      "iconURL": "https://raw.githubusercontent.com/twobirdsfly/Hentai-Park/HEAD/clients/apple/App/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024%401x.png",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "0.18.0",
+          "buildVersion": "98",
+          "date": "2026-12-22T06:35:38Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。\n\n## English\n\n### New\n\n- Native apps for iPhone, iPad and macOS let you browse sites, manage your li",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
+          "size": 20669375,
+          "sha256": "15c514a2070736e1b08d4993d26f412e4aee80a4879535982e80082184de276c",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.18.0",
+            "asset": 920005123,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "0.15.6",
+          "buildVersion": "87",
+          "date": "2026-12-05T19:42:57Z",
+          "localizedDescription": "## 中文\r\n\r\n### 新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n\r\n### 修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n\r\n### 插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n\r\n### 注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\n\r\n## English\r\n\r\n### New\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\n\r\n### Fixes\r\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\r\n- Fixed an error that reported invalid version information when checking for app updates.\r\n- Fixed playback links failing to load for some AI dramas on Windows and restored",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+          "size": 18053575,
+          "sha256": "7c49ac2b84940e353f48f5e77b3488d701e9f0f1bc28051ef45faa2df1e28657",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.15.6",
+            "asset": 837991403,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "0.15.5",
+          "buildVersion": "86",
+          "date": "2026-11-29T00:11:59Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable ",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+          "size": 18037274,
+          "sha256": "b0e1c27d12370aa35abd0a8be8be63acdf343fe079c1a675c99e8e00c99100bb",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.15.5",
+            "asset": 806468762,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "0.15.4",
+          "buildVersion": "85",
+          "date": "2026-11-20T02:09:37Z",
+          "localizedDescription": "## 中文\n\n### 改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n\n### 修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\n\n## English\n\n### Improvements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\n\n### Fixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur in article lists and repeated use of damaged cached images when retrying offline downloads.\n- Improved opening and resuming downloads of offline articles with many attachments.",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
+          "size": 18027346,
+          "sha256": "713ab1e2415d37e81596d816ba49eb1ee146313750c206b79c4ce8eccec21172",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.15.4",
+            "asset": 770082969,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "0.15.3",
+          "buildVersion": "84",
+          "date": "2026-11-19T10:19:57Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries ",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
+          "size": 18035069,
+          "sha256": "9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.15.3",
+            "asset": 767210916,
+            "prerelease": false
+          }
+        }
+      ],
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "0.18.0",
+              "buildVersion": "98",
+              "date": "2026-12-22T06:35:38Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。\n\n## English\n\n### New\n\n- Native apps for iPhone, iPad and macOS let you browse sites, manage your li",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
+              "size": 20669375,
+              "sha256": "15c514a2070736e1b08d4993d26f412e4aee80a4879535982e80082184de276c",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.18.0",
+                "asset": 920005123,
+                "prerelease": false
+              }
+            },
+            {
+              "version": "0.15.6",
+              "buildVersion": "87",
+              "date": "2026-12-05T19:42:57Z",
+              "localizedDescription": "## 中文\r\n\r\n### 新功能\r\n- Android 可以从 Pornhub 作者页按原站顺序播放全部视频，也可以从书架继续上次的队列和进度。无痕播放时，队列位置仅保留在当前会话中。\r\n\r\n### 修复\r\n- 修复查看开源许可证后界面意外变成英文的问题。跟随系统语言时，世界书术语也会随语言切换。\r\n- 修复应用检查更新时提示“软件版本信息无效”的问题。\r\n- 修复 Windows 上部分 AI 短剧无法获取播放地址，以及站点请求失败时看不到原始错误提示的问题。\r\n- 修复 Windows 打开站点后关闭窗口可能卡在“应用正在关闭”的问题。\r\n- Windows 快捷方式、任务栏、标题栏和安装程序现在显示应用图标。\r\n\r\n### 插件更新\r\n- Pornhub 0.0.14 支持逐页浏览作者的完整视频列表。\r\n\r\n### 注意事项\r\n- 如果旧版应用提示“软件版本信息无效”，请从本次 GitHub 发布页下载适合设备的安装包并覆盖安装。\r\n\r\n## English\r\n\r\n### New\r\n- On Android, play all videos from a Pornhub creator in their original order, or resume the queue and playback position from your library. In incognito mode, your queue position is kept only for the current session.\r\n\r\n### Fixes\r\n- Opening the license page no longer switches the interface to English. Worldbook terms now update when the app follows a system language change.\r\n- Fixed an error that reported invalid version information when checking for app updates.\r\n- Fixed playback links failing to load for some AI dramas on Windows and restored",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.6/HentaiPark-0.15.6-87-ios-arm64-unsigned.ipa",
+              "size": 18053575,
+              "sha256": "7c49ac2b84940e353f48f5e77b3488d701e9f0f1bc28051ef45faa2df1e28657",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.15.6",
+                "asset": 837991403,
+                "prerelease": false
+              }
+            },
+            {
+              "version": "0.15.5",
+              "buildVersion": "86",
+              "date": "2026-11-29T00:11:59Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n- 在作品详情选择多个标签后，可在支持的站点搜索同时包含这些标签的作品；订阅入口也会随站点支持的功能显示。\n\n### 改进\n- 折叠屏和分屏布局会按可用窗口、铰链及系统栏调整；从发现页返回时可继续浏览原来的位置。\n- Windows 可从文章详情阅读正文，从游戏详情进入在线游戏或资源渠道，从角色卡打开或开始本地酒馆会话。\n- Windows 与移动端可交换阅读标注、酒馆资源、编辑历史和会话；Web 与 Android 可交换收藏分类、进度、历史、标注、订阅、酒馆、共享设置和选择导出的站点登录状态。部分项目无法恢复时会显示提示。\n\n### 修复\n- 修复 Android 视频全屏后意外转回竖屏并重新加载，以及分屏、切到后台后播放和恢复进度异常的问题。\n- 修复部分网络下媒体无法连接，以及 iOS 中文字体回退与小说排版异常的问题。\n- 修复 Windows 分发包缺少界面资源导致的启动崩溃，以及备份恢复被中断后设置、站点会话与书库状态不一致的问题。\n- Web 导出的备份会排除酒馆模型连接、参数和 API 密钥；导入旧文件时会保留本机模型配置。\n\n### 插件更新\n- E-Hentai 0.0.23、nhentai 0.0.14、禁漫天堂 0.0.13、绅士漫画 0.0.9 支持按多个标签筛选作品。\n- 51吃瓜网、黑料网、每日大赛均更新至 0.0.11，改进帖子视频解析。\n- yande.re 0.0.11、Gelbooru 0.0.11 和 HentaiHaven 0.0.6 改进作品详情读取，yande.re 同时修复原图读取。\n- 哔咔漫画 0.0.14 修复列表解析与分页判断。\n\n### 注意事项\n- 旧版 Web 备份仍可能含有模型密钥。升级不会清除旧文件中的密钥；如果文件曾对外分享，请在模型服务端更换密钥。\n\n## English\n\n### New\n- Select multiple tags on a work’s detail page to find works matching all of them on supported sites. Subscription actions also reflect each site’s capabilities.\n\n### Improvements\n- Foldable ",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.5/HentaiPark-0.15.5-86-ios-arm64-unsigned.ipa",
+              "size": 18037274,
+              "sha256": "b0e1c27d12370aa35abd0a8be8be63acdf343fe079c1a675c99e8e00c99100bb",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.15.5",
+                "asset": 806468762,
+                "prerelease": false
+              }
+            },
+            {
+              "version": "0.15.4",
+              "buildVersion": "85",
+              "date": "2026-11-20T02:09:37Z",
+              "localizedDescription": "## 中文\n\n### 改进\n- 酒馆会话进入主页“继续看”，可直接恢复对应对话，删除会话时同步移除历史条目。\n- 酒馆域页按创作与导入、管理分组显示操作入口。\n- Windows 安装程序和便携包随移动端版本同步发布。\n\n### 修复\n- 修复吃瓜域在线与离线图库中放大图片后横拖提前翻页、双指缩放受阻的问题。\n- 修复文章列表遗漏原站封面模糊效果，以及离线图片解码失败后重试反复读取坏缓存的问题。\n- 改善附件较多的离线文章的打开和续传性能。\n\n## English\n\n### Improvements\n- Resume individual Tavern conversations from Continue on the home page. Deleting a conversation also removes its history entry.\n- Tavern actions are grouped into creation and import tools and management tools.\n- Windows installers and portable packages now ship alongside mobile releases.\n\n### Fixes\n- Fixed premature page turns and interrupted pinch gestures while panning zoomed images in online and offline article galleries.\n- Fixed missing source-requested cover blur in article lists and repeated use of damaged cached images when retrying offline downloads.\n- Improved opening and resuming downloads of offline articles with many attachments.",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.4/HentaiPark-0.15.4-85-ios-arm64-unsigned.ipa",
+              "size": 18027346,
+              "sha256": "713ab1e2415d37e81596d816ba49eb1ee146313750c206b79c4ce8eccec21172",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.15.4",
+                "asset": 770082969,
+                "prerelease": false
+              }
+            },
+            {
+              "version": "0.15.3",
+              "buildVersion": "84",
+              "date": "2026-11-19T10:19:57Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries ",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
+              "size": 18035069,
+              "sha256": "9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.15.3",
+                "asset": 767210916,
+                "prerelease": false
+              }
+            }
+          ]
+        },
+        {
+          "track": "nightly",
+          "releases": [
+            {
+              "version": "0.17.6",
+              "buildVersion": "97",
+              "date": "2026-12-21T17:54:23Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- Apple、Windows 和 Web 可只读导入漫画父文件夹，每个子文件夹作为一本书，重开时回到上次阅读的图片。\n- Windows、Linux 和 Web 支持按音声类型和语言筛选作品，合并多曲字幕时间轴并跨曲跳转。\n- Windows 支持工作区缩放、离线阅读小说和音声目录下载。Linux 支持直播录制、分卷回看和漫画白边裁剪。\n- Windows 和 Linux 可预览酒馆会话摘要，查看角色卡和世界书的历史文本。\n\n### 改进\n\n- Android、Apple、Windows 和 Linux 现在按目标地址跟随系统代理和绕过规则。Apple 和 Linux 新增备用 DNS 开关。\n- Android 优化首页加载和点播手势，手机 Web 调整发现页、站点主页和作品详情页的布局。\n- Web 回滚插件前显示当前版本和目标版本。确认期间版本发生变化时会停止回滚。\n\n### 修复\n\n- 修复 Android 从作品详情返回时可能打开其他发现页的问题。\n- 修复 Android 批量替换站点时可能误选内置或官方站点的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.22、哔咔漫画 0.0.17 支持原站收藏。禁漫天堂优先使用缓存和最近可用线路加载首页。\n- E-Hentai 0.0.27 修正切换站点后的登录、收藏与详情请求。谷歌智能镜头 0.0.14 使用整张图片反搜。\n- Danbooru 0.0.10、Gelbooru 0.0.13、yande.re 0.0.12 改进多词搜索和翻页。\n- 秀人网 0.0.10、123AV 0.0.16 修复榜单翻页和分类列表截断问题。\n- 91视频 0.0.17、KoreanBJ.club 录播 0.0.11 修正搜索结果和翻页判断。\n\n### 注意事项\n\n- 升级后会移除原生客户端内保存的代理地址。原先在应用内填写代理的用户，请先在系统中配置代理。\n\n## English\n\n### New\n\n- Apple, Windows and Web can open a parent folder in read-only mode. Each subfolder becomes a comic, and reopening it resumes at the last image you",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.6/HentaiPark-0.17.6-97-ios-arm64-unsigned.ipa",
+              "size": 20532342,
+              "sha256": "5c63026d60878594cafd35a4ae84e81ce6aeb042c09718ded6fcaacc2b6917fc",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.17.6",
+                "asset": 917175907,
+                "prerelease": true
+              }
+            },
+            {
+              "version": "0.17.5",
+              "buildVersion": "96",
+              "date": "2026-12-20T03:45:34Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 可在谷歌翻译和自定义翻译 API 之间切换，并设置接口地址、模型和密钥。\n- Android 详情页可选择自动排列预览图，或固定每行显示 2 至 6 张。\n- Android 点播播放器支持快进或快退 5 秒、还原画面缩放与旋转，以及查看视频编码和缓冲信息。\n\n### 改进\n\n- 添加站点时可查看分类、类型和简介。Android 可在当前页面勾选多个站点，再逐个确认安装。\n- Apple 客户端恢复图文书架和站点网格，聚合搜索优先展示有作品预览的结果。\n- Android 切换剧集时保留播放倍速，播放失败后仍可切换线路。\n- 改进分段视频的播放和离线定位。无法合并为单个视频时，下载会保留可播放的本地清单和分片。\n- 改进部分站点的图片加载，翻译为简体中文时会转换译文中残留的繁体字。\n\n### 修复\n\n- 修复 Android 部分站点登录时验证码无法加载的问题，系统 WebView 不支持站点隔离时会提示更新。\n- 修复空编号规则干扰作品识别的问题，搜索时会按所选站点识别作品编号。\n- 修复使用代理时本地 DNS 结果可能导致连接失败或域名分流规则失效的问题。\n\n## English\n\n### New\n\n- On Android, switch between Google Translate and a custom translation API with your own endpoint, model and API key.\n- Android detail pages can arrange previews automatically or show 2 to 6 images per row.\n- The Android video player now lets you skip 5 seconds in either direction, reset zoom and rotation, and view codec and buffering details.\n\n### Improvements\n\n- Review each site's category, media type and description before adding it. On Android, select mult",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.5/HentaiPark-0.17.5-96-ios-arm64-unsigned.ipa",
+              "size": 20459956,
+              "sha256": "404da6afc8fc5a6eaef3e14f31d64397ee96eaf597f0a18530d8fc6af183a714",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.17.5",
+                "asset": 908907261,
+                "prerelease": true
+              }
+            },
+            {
+              "version": "0.17.4",
+              "buildVersion": "95",
+              "date": "2026-12-18T10:06:04Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- 反向搜图支持在隔离浏览器中完成上传和验证，并可继续加载更多候选结果。\n- Web、Windows、Linux 和 Apple 客户端完善站点浏览、动态筛选与反向搜图流程。\n\n### 改进\n\n- 支持按应用版本范围安装和运行站点插件，超出范围的插件会暂停运行并保留用户数据。\n- 应用更新检查可查看另一个候选版本，并在正式版低于当前版本时提示版本回退。\n- 改进站点验证、资源访问、翻译响应和 Web 文本处理，减少验证卡住及内容读取失败。\n- 动态筛选支持多选、选项搜索，并保留旧版本保存的筛选值。\n\n### 修复\n\n- 修复反向搜图上传后结果地址校验不严格、重复加载和分页续载异常。\n- 修复 E-Hentai 切换站点设置后列表项目可能打开错误画廊的问题。\n- 修复 PixiBB 标签请求重复和标签较多时加载缓慢的问题。\n- 修复百度验证码结果未被明确提示，以及 Google Lens 结果模式失效的问题。\n\n### 插件更新\n\n- 谷歌智能镜头 0.0.13 修复当前结果页参数。\n- 百度 0.0.9 增加验证码提示。\n- E-Hentai 0.0.26 保留原站画廊地址。\n- PixiBB 0.0.10 改进标签解析和并发加载。\n\n### 注意事项\n\n- 站点验证、反向搜图和部分翻译功能仍取决于第三方站点的可用性。\n- 超出当前应用版本范围的已安装插件会暂停运行，不会删除设置、Cookie 或其他站点数据。\n\n## English\n\n### New\n\n- Reverse image search can complete uploads and verification in an isolated browser, then load more candidates.\n- Web, Windows, Linux and Apple clients improve site browsing, dynamic filters and reverse image search.\n\n### Improvements\n\n- Plugins can declare an application version range. Out-of-range plugins are paused while their user data is k",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.4/HentaiPark-0.17.4-95-ios-arm64-unsigned.ipa",
+              "size": 19921064,
+              "sha256": "3fb5c4a9f6adcee90bdfd22cafcb2762e322a47cdca7add111c2e667add6679c",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.17.4",
+                "asset": 900480888,
+                "prerelease": true
+              }
+            },
+            {
+              "version": "0.17.3",
+              "buildVersion": "94",
+              "date": "2026-12-17T17:56:46Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 支持按分类浏览排行榜、逐层打开语音目录，并可在设置中开启站内搜索联想。\n- Android 和 Windows 新增备用 DNS 选项。系统无法解析站点或媒体域名时，可通过 HTTPS 向 Google 查询域名。\n\n### 改进\n\n- Android 的下载通知和离线书库会显示下载进度与已传输大小，下载中断后可重试，失败时会提示原因。\n- Android 酒馆对话增加头像和消息气泡，向上翻看历史时可以暂停跟随新回复。\n- Android 和 Windows 改进站点验证，验证通过后可继续读取原来的页面，保留搜索条件和翻页位置。\n- Windows 漫画阅读器支持滚轮翻页和复制单页或多页图片。支持网页播放的站点在原生线路不可用时可打开网页播放器。\n- Web 阅读器优先使用已下载的章节，优化了长页滚动位置恢复、窄屏视频播放和触摸操作。\n\n### 修复\n\n- 修复 Android 部分短视频首帧不显示、网页视频无法续播，以及使用系统代理时本地播放可能失败的问题。\n- 修复 Windows 调整窗口大小后部分区域无法点击，以及漫画续传时可能混用不同版本图片的问题。\n- 修复 Web 离线漫画部分拼图无法加载、未读数量不准确和事件连接中断后未恢复的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.18 支持多选分类，区分标签搜索和关键词搜索。iXXX 0.0.21 修复多语言分类目录。\n- 谷歌智能镜头 0.0.12 支持分批加载反搜结果，筛选超时时保留原始匹配结果。\n- FC2 0.0.14 改进未登录时的搜索提示。黑料网 0.0.13 改进线路识别、搜索翻页和资源地址解析。\n\n### 注意事项\n\n- 备用 DNS 在 Android 默认开启，在 Windows 默认关闭，可在网络设置中更改。查询仅发送域名，不包含页面路径或登录信息。\n- 在 Android 和 Linux 上用本地文件替换第三方站点时，确认后会重置该站点的设置和登录状态。书库、进度和下载会保留。\n\n## English\n\n### New\n\n- Windows now lets you browse rankings by category, navigate folders in audio collections and turn on sit",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.3/HentaiPark-0.17.3-94-ios-arm64-unsigned.ipa",
+              "size": 19834861,
+              "sha256": "ce16d79671d3116cbd53dd850ce1b16c91550049618cf848fdef7af5c8060902",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.17.3",
+                "asset": 897078765,
+                "prerelease": true
+              }
+            },
+            {
+              "version": "0.17.2",
+              "buildVersion": "93",
+              "date": "2026-12-16T10:14:06Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 聚合搜索支持按内容范围、媒体类型和分类缩小搜索范围，也可以在浏览站点时直接打开站点设置。\n- Linux 首次使用时可以设置封面模糊、窗口失焦时隐藏内容和应用锁，并选择首页展示的分类。\n\n### 改进\n\n- Android、iOS、iPadOS、macOS、Windows 和 Web 优化首次使用引导，支持全选或清空兴趣分类，并显示已选数量。\n- Android 改进首页书架的刷新、分页和横向滑动，优化详情页标签排版，并为缺少封面的音频作品提供默认封面。\n- Android 和 Windows 在站点需要登录、限制访问或内容已删除时显示更明确的提示。\n- 翻译服务遇到临时网络故障时会尝试备用地址，Android 翻译长文本时也会分成更短的段落。\n\n### 修复\n\n- 修复 Web 首次设置时，窗口高度不足或译文较长导致无法点击完成按钮的问题。\n- 修复 Android 快速切换首页栏目时部分选择未保存，以及整页作品被筛选隐藏后书架不再加载的问题。\n\n## English\n\n### New\n\n- Android now lets you narrow cross-site searches by content scope, media type and category, and open site settings while browsing.\n- On Linux, you can now set up cover blurring, hide content when the window loses focus, enable the app lock and choose home categories during first launch.\n\n### Improvements\n\n- First-run setup on Android, iOS, iPadOS, macOS, Windows and the web now lets you select or clear all categories and shows how many are selected.\n- Android improves home shelf refresh, pagination and horizontal sc",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.17.2/HentaiPark-0.17.2-93-ios-arm64-unsigned.ipa",
+              "size": 19575055,
+              "sha256": "8a63f74ed0b68543c8f8a118d6b5e20f2692d86097d9310749fc4b0c50e2fbe8",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.17.2",
+                "asset": 889861962,
+                "prerelease": true
+              }
+            }
+          ]
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Authenticate to unlock HentaiPark.",
+          "NSPhotoLibraryAddUsageDescription": "Save the selected page to your photo library."
+        }
+      },
+      "upstream": "twobirdsfly/Hentai-Park"
+    },
+    {
+      "name": "StikDebug",
+      "bundleIdentifier": "com.stik.stikdebug",
+      "developerName": "StikDebug",
+      "localizedDescription": "An on-device debugger/JIT enabler for iOS versions 17.4+, powered by idevice.\n\nSource code: https://github.com/StikDebug/StikDebug",
+      "iconURL": "https://github.com/StikDebug/StikDebug/blob/main/assets/StikDebug.png?raw=true",
+      "category": "developer",
+      "versions": [
+        {
+          "version": "3.4.0",
+          "buildVersion": "1",
+          "date": "2026-12-16T06:07:23Z",
+          "localizedDescription": "* Yet another loopback VPN migration\r\n* Proper Apple TV support\r\n* Misc fixes, including #507\r\n\r\n## What's Changed\r\n* feat: add Swipterm to supported apps by @nekohasekai in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\n## New Contributors\r\n* @nekohasekai made their first contribution in https://github.com/StikDebug/StikDebug/pull/505\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.3.0...3.4.0",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.4.0/StikDebug-3.4.0.ipa",
+          "size": 17399661,
+          "sha256": "15267b067ee7c7db6d43208fbb644402ee022bc27d1b26ef16247306e88a00aa",
+          "minOSVersion": "17.4",
+          "upstream": {
+            "tag": "3.4.0",
+            "asset": 888973432,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "3.3.0",
+          "buildVersion": "1",
+          "date": "2026-12-10T01:26:49Z",
+          "localizedDescription": "- Migrate off LocalDevVPN to sing-box MT. Note: sing-box removed their loopback functionality, sorry for the interruption while we find another course of action. There are still loopbacks out there but we don't want to draw attention to any and get them termed or anything\r\n- Location simulation and route screen overhaul.\r\n- LiVe AcTiViTiEs! Try a new route simulation then leave the app! (Doesn't work in LC) This was really fun to make lol.\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.2...3.3.0",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.3.0/StikDebug-3.3.0.ipa",
+          "size": 17353262,
+          "sha256": "c73a89db23e09288816c83e26d68364d48ce32660e55648c72bf30f861e27694",
+          "minOSVersion": "17.4",
+          "upstream": {
+            "tag": "3.3.0",
+            "asset": 858114292,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "3.2.2",
+          "buildVersion": "1",
+          "date": "2026-11-08T22:05:57Z",
+          "localizedDescription": "- Fix Utsuro, Henge, and \"MeloCafe\"\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.1...3.2.2",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
+          "size": 16924687,
+          "sha256": "2f238d89ba828d41b7830e4b1bae44ee6fd04e50d3d8c0ffe15ad47bd66af170",
+          "minOSVersion": "17.4",
+          "upstream": {
+            "tag": "3.2.2",
+            "asset": 725349136,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "3.2.1",
+          "buildVersion": "1",
+          "date": "2026-11-07T05:15:03Z",
+          "localizedDescription": "- More error cleanup\r\n- Chinese (Simplified) localization\r\n- Kill processes via name via url scheme\r\n- FYI- StikDebug now requires Xcode 27+\n\n## What's Changed\n* Added Chinese localization by @jlj1102 in https://github.com/StikDebug/StikDebug/pull/494\n\n## New Contributors\n* @jlj1102 made their first contribution in https://github.com/StikDebug/StikDebug/pull/494\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.0...3.2.1",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.1/StikDebug-3.2.1.ipa",
+          "size": 16924629,
+          "sha256": "4c2bd5057b57f83d39ea8de4f39cf04938bea55dd3a52aa28f5e08b8580e4927",
+          "minOSVersion": "17.4",
+          "upstream": {
+            "tag": "3.2.1",
+            "asset": 719698154,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "3.2.0",
+          "buildVersion": "1",
+          "date": "2026-10-30T03:02:00Z",
+          "localizedDescription": "## What's Changed\r\n* Adds on-device pairing file creation and management for the local device, as well as external devices (Apple TV included)\r\n* Error cleanup\r\n* Fixes some connection issues\r\n* Prevent stale legacy pairing files overriding fresh imports by @mvanhorn in https://github.com/StikDebug/StikDebug/pull/479\r\n* Revert \"Prevent stale legacy pairing files overriding fresh imports\" by @CelloSerenity in https://github.com/StikDebug/StikDebug/pull/486\r\n* fix: release the route when playback finishes so a new spot can be set by @OpenUmar in https://github.com/StikDebug/StikDebug/pull/490\r\n* more prob\r\n\r\n## New Contributors\r\n* @mvanhorn made their first contribution in https://github.com/StikDebug/StikDebug/pull/479\r\n* @OpenUmar made their first contribution in https://github.com/StikDebug/StikDebug/pull/490\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.1.15...3.2.0",
+          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.0/StikDebug-3.2.0.ipa",
+          "size": 16818331,
+          "sha256": "f3b4e1ea39a0b84ced25158c21be8f9c08965bbbe525daf5a18f199b1fc3aced",
+          "minOSVersion": "17.4",
+          "upstream": {
+            "tag": "3.2.0",
+            "asset": 690735375,
+            "prerelease": false
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "StikDebug needs access to devices on your local network so it can connect to the targets you add to the Device Library.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection.",
+          "NSLocationWhenInUseUsageDescription": "StikDebug uses location to stay running in the background and maintain your JIT connection."
+        }
+      },
+      "upstream": "StikDebug/StikDebug"
+    },
+    {
+      "name": "Swipt",
+      "bundleIdentifier": "io.nekohasekai.swipt",
+      "developerName": "swipt-automation",
+      "localizedDescription": "Nightly build. The version number never changes, so SideStore shows no update: reinstall to get the newest build.\n\nThe universal iOS automation platform\n\nSource code: https://github.com/swipt-automation/swipt",
+      "iconURL": "https://github.com/swipt-automation/swipt/releases/download/nightly/icon.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "buildVersion": "114",
+          "date": "2026-12-13T01:25:43Z",
+          "localizedDescription": "* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command block",
+          "downloadURL": "https://github.com/0ekk/ipa-store/releases/download/swipt-automation.swipt/swipt-0.1.0-114-0b57b38.ipa",
+          "size": 65666672,
+          "sha256": "0b57b388430201b60eca3b4d2d7629528fdd47a49ea2bcb1e5de51b5163641a9",
+          "minOSVersion": "16.4",
+          "upstream": {
+            "tag": "nightly",
+            "asset": 872520418,
+            "prerelease": true,
+            "commit": "be15a96ae3627f8ed9dfaf1544085409eca52cdc"
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Swipt connects to developer services on this device and, if you publish its API, accepts connections on the local network.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere.",
+          "NSLocationWhenInUseUsageDescription": "Swipt gets your approximate location only to keep automating this device while you use other apps or the device is locked. It doesn’t keep your location or send it anywhere."
+        }
+      },
+      "upstream": "swipt-automation/swipt"
+    }
+  ],
+  "news": []
+}
