@@ -456,6 +456,96 @@
         }
       },
       "upstream": "swipt-automation/swipt"
+    },
+    {
+      "name": "Feather",
+      "bundleIdentifier": "thewonderofyou.Feather",
+      "developerName": "claration",
+      "localizedDescription": "Free on-device iOS/iPadOS application manager/installer, using certificates part of the Apple Developer Program.\n\nSource code: https://github.com/claration/feather",
+      "iconURL": "https://raw.githubusercontent.com/claration/feather/HEAD/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "2.10.0",
+          "buildVersion": "2.10.0",
+          "date": "2026-12-09T05:49:34Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added app update checker inside of library.\r\n* Added option to merge entitlements inside of signing options.\r\n* Added option to force disable Liquid Glass in signing options by @ssalggnikool  in #678\r\n* Added Korean localization by @seomin0610 in #674\r\n* Added an alert before initiating a download via URL scheme.\r\n* Added minimum iOS information within app details by @Am1nCmd in #721\r\n* Added MikeBuildsApps as a default source.\r\n* Fixed Mac Catalyst importing issues by @Nyasami in #763\r\n* Fixed crash when checking certificate revocation.\r\n* Removed unused settings bundle.\r\n\r\n## New Contributors\r\n* @seomin0610 made their first contribution in https://github.com/claration/Feather/pull/674\r\n\r\n**Full Changelog**: https://github.",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+          "size": 14207944,
+          "sha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.10.1",
+            "asset": 853853739,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.9.0",
+          "buildVersion": "1",
+          "date": "2026-07-05T02:11:53Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added tweak options in default signing options.\r\n* Added ability to search for identifier's in Library @ismailcarlik in https://github.com/claration/Feather/pull/652\r\n* Fixed issue in the file enumeration logic, by using the path property instead of method.\r\n* Fixed credit links.\r\n* Fixed duplicate repository in recommended repositories.\r\n\r\n## New Contributors\r\n* @xiangfeidexiaohuo made their first contribution in https://github.com/claration/Feather/pull/634\r\n* @osageling made their first contribution in https://github.com/claration/Feather/pull/642\r\n\r\n**Full Changelog**: https://github.com/claration/Feather/compare/v2.8.2...v2.9.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.9.0/Feather.ipa",
+          "size": 14241853,
+          "sha256": "833c57d3c4bf4b4a9fe408be72e1c720cbb949f736a00286750f50e7915730ea",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.9.0",
+            "asset": 466792685,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.8.2",
+          "buildVersion": "63ec47d071c188f833fd607f152b58a5bc34ab9c",
+          "date": "2026-04-22T09:18:46Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added support for Catalyst targets.\r\n* Added ability to rename existing certificates.\r\n* Added Arabic localizations by @mohammed1d1 in https://github.com/CLARATION/Feather/pull/624\r\n\r\n## New Contributors\r\n* @mohammed1d1 made their first contribution in https://github.com/CLARATION/Feather/pull/624\r\n\r\n**Full Changelog**: https://github.com/CLARATION/Feather/compare/v2.7.0...v2.8.2",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.8.2/Feather.ipa",
+          "size": 14242031,
+          "sha256": "4b93e029f0e779757b51938ac7ec1a3613c3744cc6a66b6bf2142d5ad39025ae",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.8.2",
+            "asset": 402358857,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.7.0",
+          "buildVersion": "1",
+          "date": "2026-04-05T16:01:10Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [Impactor](https://github.com/claration/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Added support for using remote pairing on 17.4+, for 17.3 and below, use a standard pairing file.\r\n* Added more recommended sources by @CelloSerenity in https://github.com/CLARATION/Feather/pull/585\r\n* Added option to inject into all available extensions within an app by @waruhachi in https://github.com/CLARATION/Feather/pull/592\r\n\r\n## New Contributors\r\n* @waruhachi made their first contribution in https://github.com/CLARATION/Feather/pull/592\r\n\r\n**Full Changelog**: https://github.com/CLARATION/Feather/compare/v2.6.0...v2.7.0",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.7.0/Feather.ipa",
+          "size": 14154834,
+          "sha256": "ae4ec9bf6def2632834df5ba6c76adc8659d07dec749d993e36254a209d7e036",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.7.0",
+            "asset": 389415977,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.6.0",
+          "buildVersion": "1",
+          "date": "2026-02-04T08:07:54Z",
+          "localizedDescription": "Thank you for all your feedback and contributions!\r\n\r\n> [!TIP]\r\n> For `idevice` configuration, you can use [PlumeImpactor](https://github.com/khcrysalis/Impactor?tab=readme-ov-file#pairing-file) for easily retrieving a pairing file for installing!\r\n\r\n## What's Changed\r\n* Migrated codebase to use the *OS 26 SDK with help from @Nyasami.\r\n* Added Liquid Glass icon.\r\n* Added iOS 26 BackgroundTasks API for background downloads.\r\n* Added appearance options for changing library icon appearance (Light/Dark) on iOS 18.0+ with help from @hugeBlack.\r\n  * Tinting options are available on iOS 18.2+.\r\n* Added appearance options for custom tint color.\r\n* Added success alert when updating SSL certificates by @planeklm.\r\n* Fixed issue where bundle was using outdated SSL certificates, causing common issues regarding being stuck on \"Ready\".\r\n* Fixed incorrect handling of `NSExtension` modifications by @Nyasami.\r\n* Fixed issue where certain app names would not appear in Library by @Nyasami.\r\n* Fixed an is",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.6.0/Feather.ipa",
+          "size": 14118478,
+          "sha256": "01f4d8dc7c8ae97ed82943d668d1937b8ec8009dbfa0b6f45375b815c842a191",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.6.0",
+            "asset": 350456108,
+            "prerelease": false
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "upstream": "claration/feather"
     }
   ],
   "news": []
