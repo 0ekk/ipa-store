@@ -461,7 +461,7 @@
       "name": "Feather",
       "bundleIdentifier": "thewonderofyou.Feather",
       "developerName": "claration",
-      "localizedDescription": "Free on-device iOS/iPadOS application manager/installer, using certificates part of the Apple Developer Program.\n\nSource code: https://github.com/claration/feather",
+      "localizedDescription": "Sideloading app meant for developer certificates.\n\nFree on-device iOS/iPadOS application manager/installer, using certificates part of the Apple Developer Program.\n\nSource code: https://github.com/claration/feather",
       "iconURL": "https://raw.githubusercontent.com/claration/feather/HEAD/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
       "category": "utilities",
       "versions": [
