@@ -1,3 +1,5 @@
+import contextlib
+import io
 import plistlib
 import struct
 import sys
@@ -34,6 +36,11 @@ def make_ipa(path, bundle="com.example.app", **extra):
 
 
 class StoreTest(unittest.TestCase):
+    def setUp(self):  # Actions would show the printed ::error:: lines as real errors
+        output = contextlib.redirect_stdout(io.StringIO())
+        output.__enter__()
+        self.addCleanup(output.__exit__, None, None, None)
+
     def test_inspect_ipa(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "a.ipa"
@@ -113,14 +120,19 @@ class StoreTest(unittest.TestCase):
             old = {"bundleIdentifier": "old.a", "upstream": "a/a", "versions": [version("1.0.0")]}
             store.save_json(root / "apps.json", {"apps": [old]})
 
-            def update(app, *_):
+            (root / "b.b.ipa").touch()
+            ipas = {}
+
+            def update(app, _previous, _build, ipa, *_):
+                ipas[app["repo"]] = ipa
                 if app["repo"] == "a/a":
                     raise store.StoreError("upstream is down")
                 return {"bundleIdentifier": "same.id", "upstream": app["repo"], "versions": [version("1.0.0")]}
 
             with mock.patch.multiple(store, CONFIG=root / "apps.toml", OUTPUT=root / "apps.json",
                                      FAILED=root / "failed.json", update_app=update, prune=mock.DEFAULT):
-                store.sync([{"repo": "c/c", "sha": "abc"}], root, dry_run=False)
+                store.sync([{"repo": "b/b", "sha": "def"}, {"repo": "c/c", "sha": "abc"}], root, dry_run=False)
+            self.assertEqual(ipas, {"a/a": None, "b/b": root / "b.b.ipa", "c/c": None})
             apps = store.load_json(root / "apps.json", {})["apps"]
             # a/a keeps its entry; c/c is dropped because b/b already owns the bundle identifier.
             self.assertEqual([app["upstream"] for app in apps], ["a/a", "b/b"])

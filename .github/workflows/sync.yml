@@ -82,6 +82,7 @@ jobs:
         with:
           pattern: ipa-*
           path: built
+          merge-multiple: true # otherwise the layout depends on the number of artifacts
       - id: sync
         run: python3 scripts/store.py sync --built built --builds "$BUILDS"
         env:

@@ -307,7 +307,7 @@ def sync(builds, built_dir, dry_run):
     for app in load_config():
         repo = app["repo"]
         build = builds.get(repo)
-        ipa = built_dir / f"ipa-{slug(repo)}" / f"{slug(repo)}.ipa" if build else None
+        ipa = built_dir / f"{slug(repo)}.ipa" if build else None
         if build:
             failed.pop(repo, None)
             if not ipa.is_file():
