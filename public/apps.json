@@ -82,6 +82,21 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.18.1",
+          "buildVersion": "99",
+          "date": "2026-12-22T18:20:19Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 安装站点时可按名称或分类筛选，只勾选想安装的站点。站点管理也支持筛选和批量操作。\n- 内置翻译在 Google 翻译限流或连接失败时会将相应文字发给微软翻译。自定义翻译服务不受影响。\n\n### 改进\n\n- 作品详情按组展示同系列和相关推荐，支持调整每行预览图数量。Android 可长按标题查看和复制完整原文。\n- 主页书架更适合横屏浏览。没有封面的小说会显示带书名的书封，音声改用紧凑信息卡。\n- 设置按阅读、播放、收藏与下载等用途分组，常用选项可在设置和对应功能页调整。\n- Android 短视频可从标题和按钮区域上下滑动切换，重试失败条目时保留已加载的视频。\n\n### 修复\n\n- 修复 Android 条漫滚动到章节末尾时可能闪退的问题。\n- 改善 Android 在不支持多配置的 WebView 上加载站点的兼容性，站点会话仍保持隔离。\n- 修复旧版 WebView 中浏览列表和站点测速可能无法正常发起请求的问题。\n\n### 插件更新\n\n- 每日大赛 0.0.14 支持查看详情标签、评论和回复。黑料网 0.0.14、51吃瓜网 0.0.14 改进标签去重与链接识别。\n- Hanime1 0.0.14 适配新版列表、分页、播放列表和清晰度选项。\n- 肉视频 0.0.4、肉视频短剧 0.0.4 适配新版页面，短剧会检查分集编号是否重复或缺失。\n- Pixiv 0.0.16 改善漫画筛选下推荐作品过少的问题。\n- Rule34Video 0.0.13 新增最新和热门分区。\n- myfans.jp 0.0.14 修复请求未带上已有登录状态的问题。\n\n## English\n\n### New\n\n- Filter sites by name or category and choose which ones to install. Site management also supports filters and bulk actions.\n- If Google Translate rate-limits a request or the connection fails, the built-in translator sends the affected text to Microsoft Translator. Custom tra",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.1/HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+          "size": 20988932,
+          "sha256": "3f523058d36058c36a3e17c1b565dc99116881f36d7f057a1d3655a1a1e11545",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.18.1",
+            "asset": 923192375,
+            "prerelease": false
+          }
+        },
+        {
           "version": "0.18.0",
           "buildVersion": "98",
           "date": "2026-12-22T06:35:38Z",
@@ -140,27 +155,27 @@
             "asset": 770082969,
             "prerelease": false
           }
-        },
-        {
-          "version": "0.15.3",
-          "buildVersion": "84",
-          "date": "2026-11-19T10:19:57Z",
-          "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries ",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
-          "size": 18035069,
-          "sha256": "9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc",
-          "minOSVersion": "15.0",
-          "upstream": {
-            "tag": "v0.15.3",
-            "asset": 767210916,
-            "prerelease": false
-          }
         }
       ],
       "releaseChannels": [
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "0.18.1",
+              "buildVersion": "99",
+              "date": "2026-12-22T18:20:19Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- 安装站点时可按名称或分类筛选，只勾选想安装的站点。站点管理也支持筛选和批量操作。\n- 内置翻译在 Google 翻译限流或连接失败时会将相应文字发给微软翻译。自定义翻译服务不受影响。\n\n### 改进\n\n- 作品详情按组展示同系列和相关推荐，支持调整每行预览图数量。Android 可长按标题查看和复制完整原文。\n- 主页书架更适合横屏浏览。没有封面的小说会显示带书名的书封，音声改用紧凑信息卡。\n- 设置按阅读、播放、收藏与下载等用途分组，常用选项可在设置和对应功能页调整。\n- Android 短视频可从标题和按钮区域上下滑动切换，重试失败条目时保留已加载的视频。\n\n### 修复\n\n- 修复 Android 条漫滚动到章节末尾时可能闪退的问题。\n- 改善 Android 在不支持多配置的 WebView 上加载站点的兼容性，站点会话仍保持隔离。\n- 修复旧版 WebView 中浏览列表和站点测速可能无法正常发起请求的问题。\n\n### 插件更新\n\n- 每日大赛 0.0.14 支持查看详情标签、评论和回复。黑料网 0.0.14、51吃瓜网 0.0.14 改进标签去重与链接识别。\n- Hanime1 0.0.14 适配新版列表、分页、播放列表和清晰度选项。\n- 肉视频 0.0.4、肉视频短剧 0.0.4 适配新版页面，短剧会检查分集编号是否重复或缺失。\n- Pixiv 0.0.16 改善漫画筛选下推荐作品过少的问题。\n- Rule34Video 0.0.13 新增最新和热门分区。\n- myfans.jp 0.0.14 修复请求未带上已有登录状态的问题。\n\n## English\n\n### New\n\n- Filter sites by name or category and choose which ones to install. Site management also supports filters and bulk actions.\n- If Google Translate rate-limits a request or the connection fails, the built-in translator sends the affected text to Microsoft Translator. Custom tra",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.1/HentaiPark-0.18.1-99-ios-arm64-unsigned.ipa",
+              "size": 20988932,
+              "sha256": "3f523058d36058c36a3e17c1b565dc99116881f36d7f057a1d3655a1a1e11545",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.18.1",
+                "asset": 923192375,
+                "prerelease": false
+              }
+            },
             {
               "version": "0.18.0",
               "buildVersion": "98",
@@ -218,21 +233,6 @@
               "upstream": {
                 "tag": "v0.15.4",
                 "asset": 770082969,
-                "prerelease": false
-              }
-            },
-            {
-              "version": "0.15.3",
-              "buildVersion": "84",
-              "date": "2026-11-19T10:19:57Z",
-              "localizedDescription": "## 中文\n\n### 新功能\n- 酒馆支持自建和编辑角色卡、PNG 头像与世界书，可用 AI 分轮创作、生成世界书大纲，并逐个采纳字段或词条。\n- 酒馆编辑器可恢复本机草稿、回看文本版本，并用示例消息查看世界书词条命中或跳过的原因。\n- 酒馆会话可切换发言角色，保存标签、笔记与记忆，生成摘要并查看本轮提示词。\n\n### 改进\n- 酒馆资源可按名称和标签搜索、置顶、另存副本，也可从其他世界书导入词条。\n- 站内搜索的数值筛选支持直接输入；启动时优先展示应用更新，再处理插件更新。\n- 酒馆域页提供 AI 创作、导入和新建角色卡或世界书的独立入口；资源库页专注保存资源与会话。\n- AI 创作支持自然语言或结构化字段输入，生成预览可顺畅上下滚动，角色卡编辑器统一字段间距。\n- 酒馆会话会出现在主页的会话记录中；对话与资源生成提示词要求直接输出内容，减少额外建议和警告文本。\n\n### 插件更新\n- RisuRealm 0.0.4：增加成人内容显示开关，改进世界书筛选。\n\n## English\n\n### New\n- Create and edit Tavern character cards, PNG portraits and world books. Work with AI over multiple rounds, generate a world book outline and accept individual fields or entries.\n- Resume local editor drafts, review text revisions and test a sample message to see why world book entries matched or were skipped.\n- Switch speakers in Tavern conversations, keep tags, notes and story memory, generate summaries and inspect the current prompt.\n\n### Improvements\n- Search Tavern resources by name or tag, pin items, save copies and import entries ",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.15.3/HentaiPark-0.15.3-84-ios-arm64-unsigned.ipa",
-              "size": 18035069,
-              "sha256": "9844e37f8a256848675efb1f03e46dd96ec7f1644d2b8e494b26e1ac33404dfc",
-              "minOSVersion": "15.0",
-              "upstream": {
-                "tag": "v0.15.3",
-                "asset": 767210916,
                 "prerelease": false
               }
             }
