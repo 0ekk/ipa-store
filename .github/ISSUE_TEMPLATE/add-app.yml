@@ -1,0 +1,17 @@
+name: Add an app
+description: Request an open source iOS app for the store
+title: "Add app: "
+labels: [add-app]
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub repository
+      description: A bot checks the first repository link. To correct it, open a new request.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: What does the app do?

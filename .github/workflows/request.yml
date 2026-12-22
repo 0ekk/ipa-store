@@ -1,0 +1,68 @@
+name: App request
+
+on:
+  issues:
+    # Edits are ignored on purpose: the approved repository is the one the first check named.
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'add-app')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/store.py check > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+
+  approve:
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      github.event.issue.state == 'open' &&
+      github.event.comment.user.login == github.repository_owner &&
+      startsWith(github.event.comment.body, '/approve') &&
+      contains(github.event.issue.labels.*.name, 'add-app')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      issues: write
+    env:
+      ISSUE: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: add
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" \
+            --jq '[.[] | select(.user.login == "github-actions[bot]")][0].body // ""' |
+            python3 scripts/store.py add
+      - name: Commit and start the sync
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps.toml
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: add $REPO (#$ISSUE)"
+            git pull --rebase
+            git push
+          fi
+          gh workflow run sync.yml
+          gh issue close "$ISSUE" --comment "Added \`$REPO\`. It appears in the source when the [sync]($RUNS) finishes."
+        env:
+          REPO: ${{ steps.add.outputs.repo }}
+          RUNS: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/sync.yml

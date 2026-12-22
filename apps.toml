@@ -1,0 +1,31 @@
+# Apps in the store. Only repo is required; everything else is read from the IPA and GitHub.
+# Optional keys:
+#   note         text shown before the description
+#   description  replaces the GitHub repository description
+#   icon         image URL, when the repository has no AppIcon.appiconset PNG
+#   category     developer, entertainment, games, lifestyle, photo-video, social, utilities, other
+#   asset        regular expression that selects the IPA when a release has several
+
+[[app]]
+repo = "copymuse/iReloc"
+note = "Reported not to work inside LiveContainer: install it with SideStore."
+icon = "https://raw.githubusercontent.com/copymuse/iReloc/HEAD/docs/icon.png"
+
+[[app]]
+repo = "Reukix/Reloc"
+note = "LOCATION SIMULATION DOES NOT WORK IN THIS BUILD. Upstream is discontinued and publishes no IPA, and this build from source has no MFi credentials, which the app needs to simulate a location."
+
+[[app]]
+repo = "twobirdsfly/Hentai-Park"
+note = "18+ only: adult content."
+category = "entertainment"
+
+[[app]]
+repo = "StikDebug/StikDebug"
+icon = "https://github.com/StikDebug/StikDebug/blob/main/assets/StikDebug.png?raw=true"
+category = "developer"
+
+[[app]]
+repo = "swipt-automation/swipt"
+note = "Nightly build. The version number never changes, so SideStore shows no update: reinstall to get the newest build."
+icon = "https://github.com/swipt-automation/swipt/releases/download/nightly/icon.png"

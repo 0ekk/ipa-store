@@ -1,0 +1,126 @@
+name: Sync
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches: [main]
+    paths: [apps.toml, "scripts/**", "builds/**", .github/workflows/sync.yml]
+  workflow_dispatch:
+    inputs:
+      retry:
+        description: Build again the commits that failed before
+        type: boolean
+        default: false
+
+concurrency: sync
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover tests
+      - id: plan
+        run: python3 scripts/store.py plan ${{ inputs.retry && '--retry' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  # Runs third-party code: it gets no secrets and no write access.
+  build:
+    needs: plan
+    if: needs.plan.outputs.builds != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.builds) }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: store
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.sha }}
+          path: source
+          submodules: recursive
+          persist-credentials: false
+      - run: bash ../store/scripts/build.sh "$RUNNER_TEMP/$SLUG.ipa" "$GITHUB_WORKSPACE/store/builds/$SLUG.sh"
+        working-directory: source
+        env:
+          SLUG: ${{ matrix.slug }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ipa-${{ matrix.slug }}
+          path: ${{ runner.temp }}/${{ matrix.slug }}.ipa
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: [plan, build]
+    # A failed build must not stop the other apps from updating.
+    if: "!cancelled() && needs.plan.result == 'success'"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      errors: ${{ steps.sync.outputs.errors }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        if: needs.plan.outputs.builds != '[]'
+        with:
+          pattern: ipa-*
+          path: built
+      - id: sync
+        run: python3 scripts/store.py sync --built built --builds "$BUILDS"
+        env:
+          BUILDS: ${{ needs.plan.outputs.builds }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit the source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public failed-builds.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update source'
+            git pull --rebase
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    needs: publish
+    if: "!cancelled() && needs.publish.result == 'success'"
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}apps.json
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  # Turns the run red after everything that works has been published.
+  report:
+    needs: [publish, deploy]
+    if: "!cancelled() && needs.publish.outputs.errors != '0'"
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Some apps could not be updated. See the publish job."
+          exit 1
