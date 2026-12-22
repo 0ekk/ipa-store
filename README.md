@@ -38,7 +38,7 @@ The name, version, bundle identifier, permissions and icon are read from the IPA
 
 The newest release tag is built, then the newest tag, then the default branch (at most once a day). Xcode, XcodeGen and CocoaPods projects are detected. For anything else, add `builds/<owner>.<repo>.sh`: it runs in the checkout on a macOS runner and must write the IPA to `$1`.
 
-A commit that fails to build is not tried again until upstream changes. To force a retry, run the Sync workflow with **retry**.
+A commit that fails to build is not tried again until upstream changes. When no macOS runner is free, the next sync tries again. To force a retry, run the Sync workflow with **retry**.
 
 ## Development
 

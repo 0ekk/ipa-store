@@ -311,7 +311,10 @@ def sync(builds, built_dir, dry_run):
         if build:
             failed.pop(repo, None)
             if not ipa.is_file():
-                failed[repo], ipa = build["sha"], None
+                # Without the marker the build never ran (no runner was free): the next sync tries again.
+                if ipa.with_suffix(".failed").exists():
+                    failed[repo] = build["sha"]
+                ipa = None
         try:
             with tempfile.TemporaryDirectory() as work:
                 entry = update_app(app, previous.get(repo, {}), build, ipa, Path(work), dry_run)

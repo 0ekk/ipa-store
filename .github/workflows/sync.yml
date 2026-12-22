@@ -55,14 +55,20 @@ jobs:
           path: source
           submodules: recursive
           persist-credentials: false
-      - run: bash ../store/scripts/build.sh "$RUNNER_TEMP/$SLUG.ipa" "$GITHUB_WORKSPACE/store/builds/$SLUG.sh"
+      # The marker stays behind when the build fails or times out, so sync can tell that from a missing runner.
+      - run: |
+          touch "$RUNNER_TEMP/$SLUG.failed"
+          bash ../store/scripts/build.sh "$RUNNER_TEMP/$SLUG.ipa" "$GITHUB_WORKSPACE/store/builds/$SLUG.sh"
+          rm "$RUNNER_TEMP/$SLUG.failed"
         working-directory: source
+        timeout-minutes: 50
         env:
           SLUG: ${{ matrix.slug }}
       - uses: actions/upload-artifact@v7
+        if: "!cancelled()"
         with:
           name: ipa-${{ matrix.slug }}
-          path: ${{ runner.temp }}/${{ matrix.slug }}.ipa
+          path: ${{ runner.temp }}/${{ matrix.slug }}.*
           if-no-files-found: error
           retention-days: 1
 

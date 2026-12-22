@@ -116,11 +116,13 @@ class StoreTest(unittest.TestCase):
     def test_sync_keeps_the_last_good_entry_of_a_broken_app(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "apps.toml").write_text('[[app]]\nrepo = "a/a"\n[[app]]\nrepo = "b/b"\n[[app]]\nrepo = "c/c"\n')
+            (root / "apps.toml").write_text('[[app]]\nrepo = "a/a"\n[[app]]\nrepo = "b/b"\n[[app]]\nrepo = "c/c"\n'
+                                           '[[app]]\nrepo = "d/d"\n')
             old = {"bundleIdentifier": "old.a", "upstream": "a/a", "versions": [version("1.0.0")]}
             store.save_json(root / "apps.json", {"apps": [old]})
 
             (root / "b.b.ipa").touch()
+            (root / "c.c.failed").touch()  # d/d has neither file: its build found no runner
             ipas = {}
 
             def update(app, _previous, _build, ipa, *_):
@@ -131,12 +133,12 @@ class StoreTest(unittest.TestCase):
 
             with mock.patch.multiple(store, CONFIG=root / "apps.toml", OUTPUT=root / "apps.json",
                                      FAILED=root / "failed.json", update_app=update, prune=mock.DEFAULT):
-                store.sync([{"repo": "b/b", "sha": "def"}, {"repo": "c/c", "sha": "abc"}], root, dry_run=False)
-            self.assertEqual(ipas, {"a/a": None, "b/b": root / "b.b.ipa", "c/c": None})
+                store.sync([{"repo": f"{name}/{name}", "sha": f"sha-{name}"} for name in "bcd"], root, dry_run=False)
+            self.assertEqual(ipas, {"a/a": None, "b/b": root / "b.b.ipa", "c/c": None, "d/d": None})
             apps = store.load_json(root / "apps.json", {})["apps"]
-            # a/a keeps its entry; c/c is dropped because b/b already owns the bundle identifier.
+            # a/a keeps its entry; c/c and d/d are dropped because b/b already owns the bundle identifier.
             self.assertEqual([app["upstream"] for app in apps], ["a/a", "b/b"])
-            self.assertEqual(store.load_json(root / "failed.json", {}), {"c/c": "abc"})
+            self.assertEqual(store.load_json(root / "failed.json", {}), {"c/c": "sha-c"})
 
 
 if __name__ == "__main__":
