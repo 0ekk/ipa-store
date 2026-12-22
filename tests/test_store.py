@@ -2,6 +2,7 @@ import contextlib
 import io
 import plistlib
 import struct
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -59,6 +60,10 @@ class StoreTest(unittest.TestCase):
                          [("1.10.0", "1"), ("1.9.0", "1"), ("0.1.0", "114"), ("0.1.0", "9"), ("0.0.2", "1")])
         self.assertNotEqual(ordered[0]["downloadURL"], "old")
 
+    def test_order_compares_the_base_version_before_the_suffix(self):
+        names = ["1.0-nightly.20260102", "1.0.1-nightly.20260101", "1.0-nightly.20260103"]
+        self.assertEqual([v["version"] for v in store.order(map(version, names))], [names[1], names[2], names[0]])
+
     def test_channels(self):
         both = store.channels([version("2.0.0", prerelease=True), version("1.0.0")])
         self.assertEqual([v["version"] for v in both["versions"]], ["1.0.0"])
@@ -105,13 +110,71 @@ class StoreTest(unittest.TestCase):
 
         self.assertIsNone(target([release("1", False, "App.ipa")]))
         self.assertEqual(target([release("v1")])["tag"], "v1")
-        self.assertEqual(target([], tag="v2")["tag"], "v2")
+        self.assertEqual((target([], tag="v2")["tag"], target([], tag="v2")["suffix"]), ("v2", ""))
+        for releases, tag, prerelease, suffix in [
+                ([release("v1")], "v1", False, ""), ([release("v2b", True)], "v2b", True, ""),
+                ([release("nightly", True)], "nightly", True, "nightly.20260102"), ([], "", True, "nightly.20260102")]:
+            build = target(releases)
+            self.assertEqual((build["tag"], build["prerelease"], build["suffix"]), (tag, prerelease, suffix))
         self.assertIsNone(target([release("v1")], [version("1", commit="abc", built="2025-01-01T00:00:00+00:00")]))
         self.assertIsNone(target([release("v1")], failed={"a/b": "abc"}))
         self.assertIsNotNone(target([release("v1")], failed={"a/b": "abc"}, retry=True))
         # Without a tag the default branch is built at most once a day.
         self.assertIsNone(target([], [version("1", commit="old", built="2026-01-01T12:00:00+00:00")]))
         self.assertIsNotNone(target([], [version("1", commit="old", built="2025-12-31T12:00:00+00:00")]))
+
+    def test_default_branch_builds_are_nightly_until_a_stable_version_exists(self):
+        hosted = f"https://github.com/{store.SELF}/releases/download/a.b/"
+        commit = {"commit": {"committer": {"date": "2026-01-02T00:00:00Z"}}, "description": "App"}
+
+        def update(previous, build):
+            with tempfile.TemporaryDirectory() as directory:
+                ipa = Path(directory) / "a.b.ipa"
+                make_ipa(ipa, CFBundleShortVersionString=build["version"])
+                build |= {"suffix": "" if build["tag"] else "nightly", "prerelease": not build["tag"]}
+                with mock.patch.object(store, "list_releases", return_value=[]), \
+                        mock.patch.object(store, "api", return_value=commit), \
+                        mock.patch.object(store, "icon_url", return_value="icon"), \
+                        mock.patch.object(store, "host", return_value=hosted + build["sha"]):
+                    return store.update_app({"repo": "a/b"}, previous, build, ipa, Path(directory), False)
+
+        nightly = update({}, {"tag": "", "sha": "one", "version": "1.0-nightly.20260101"})
+        nightly = update(nightly, {"tag": "", "sha": "two", "version": "1.0-nightly.20260102"})
+        self.assertEqual([v["version"] for v in nightly["versions"]], ["1.0-nightly.20260102", "1.0-nightly.20260101"])
+        self.assertTrue(all(v["upstream"]["prerelease"] for v in nightly["versions"]))
+        self.assertIn("Nightly build", nightly["versions"][0]["localizedDescription"])
+        stable = update(nightly, {"tag": "v1.1", "sha": "three", "version": "1.1"})
+        self.assertEqual([v["version"] for v in store.all_versions(stable)], ["1.1"])
+
+    def test_build_script_adds_the_version_suffix(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_ipa(root / "made.ipa")
+            (root / "custom.sh").write_text(f'cp "{root}/made.ipa" "$1"\n')
+            script = Path(store.__file__).with_name("build.sh")
+            for suffix, expected in {"nightly.20260102": "1.2.0-nightly.20260102", "": "1.2.0"}.items():
+                subprocess.run(["bash", script, root / "out.ipa", root / "custom.sh"], check=True,
+                               env={"PATH": "/usr/local/bin:/usr/bin:/bin", "VERSION_SUFFIX": suffix})
+                info = store.inspect_ipa(root / "out.ipa")
+                self.assertEqual((info["version"], info["build"], info["entitlements"]),
+                                 (expected, "7", ["com.apple.security.application-groups"]))
+
+    def test_prune(self):
+        base = f"https://github.com/{store.SELF}/releases/download/"
+
+        def hosted(tag, author, *names):
+            return {"tag_name": tag, "author": {"login": author},
+                    "assets": [{"name": n, "browser_download_url": f"{base}{tag}/{n}"} for n in names]}
+
+        bot = "github-actions[bot]"
+        releases = [hosted("a.b", bot, "old", "previous", "new"), hosted("gone.app", bot, "x"),
+                    hosted("manual", "someone", "y")]
+        old = [{"versions": [version("1", url=base + "a.b/previous")]}]
+        new = [{"versions": [version("2", url=base + "a.b/new")]}]
+        with mock.patch.object(store, "api", return_value=releases), mock.patch.object(store, "run") as run:
+            store.prune(old, new)
+        self.assertEqual([call.args[1:5] for call in run.call_args_list],
+                         [("release", "delete-asset", "a.b", "old"), ("release", "delete", "gone.app", "-R")])
 
     def test_sync_keeps_the_last_good_entry_of_a_broken_app(self):
         with tempfile.TemporaryDirectory() as directory:

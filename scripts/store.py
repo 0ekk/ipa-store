@@ -77,6 +77,7 @@ def pick_releases(releases, pattern=None):
 
 
 def is_rolling(tag):
+    """Tell whether the tag moves with the code. An empty tag stands for the default branch."""
     # ponytail: a tag without digits ("nightly", "latest") is taken as overwritten in place.
     # Add a per-app setting in apps.toml if an upstream reuses a numbered tag.
     return not re.search(r"\d", tag)
@@ -152,13 +153,17 @@ def numbers(text):
     return [int(n) for n in re.findall(r"\d+", text or "")]
 
 
+def version_key(version):
+    base, _, suffix = version["version"].partition("-")  # 1.0-nightly.20260101 is older than 1.0.1
+    return numbers(base), numbers(suffix), numbers(version.get("buildVersion")), version["date"]
+
+
 def order(versions):
     """Drop repeated version+build pairs (the first one wins), then sort newest first."""
     unique = {}
     for v in versions:
         unique.setdefault((v["version"], v.get("buildVersion")), v)
-    return sorted(unique.values(), reverse=True,
-                  key=lambda v: (numbers(v["version"]), numbers(v.get("buildVersion")), v["date"]))[:KEEP]
+    return sorted(unique.values(), key=version_key, reverse=True)[:KEEP]
 
 
 def channels(versions):
@@ -253,12 +258,16 @@ def update_app(app, previous, build, ipa, work, dry_run):
     if ipa:
         info = inspect_ipa(ipa)
         commit = api(f"repos/{repo}/commits/{build['sha']}")
-        upstream = {"tag": build["tag"], "commit": build["sha"], "prerelease": False,
+        upstream = {"tag": build["tag"], "commit": build["sha"], "prerelease": build["prerelease"],
                     "built": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
-        notes = f"Built from {build['tag'] or 'the default branch'} at commit {build['sha'][:7]}."
+        source = build["tag"] or "the default branch"
+        notes = f"{'Nightly build. ' if build['suffix'] else ''}Built from {source} at commit {build['sha'][:7]}."
         fresh.append(make_version(ipa, info, host(repo, ipa, info, dry_run),
                                   commit["commit"]["committer"]["date"], notes, upstream))
     versions = fresh + [v for v in known if is_hosted(v)]
+    if any(not v["upstream"]["prerelease"] for v in versions):
+        # Nightly builds stop once there is a stable version, so the old ones would go stale.
+        versions = [v for v in versions if "built" not in v["upstream"] or not is_rolling(v["upstream"]["tag"])]
     if not versions:
         raise StoreError("no IPA available yet")
 
@@ -288,13 +297,21 @@ def update_app(app, previous, build, ipa, work, dry_run):
 
 
 def prune(old, new):
-    """Delete hosted IPAs that neither the previous nor the new source links to."""
+    """Delete hosted IPAs that neither the previous nor the new source links to.
+
+    This goes through the releases, not the apps, so it also clears apps that left apps.toml.
+    """
     used = {v["downloadURL"] for app in [*old, *new] for v in all_versions(app)}
-    tags = {slug(app["upstream"]) for app in [*old, *new] if any(map(is_hosted, all_versions(app)))}
-    for tag in tags:
-        for asset in api(f"repos/{SELF}/releases/tags/{tag}")["assets"]:
-            if asset["browser_download_url"] not in used:
-                run("gh", "release", "delete-asset", tag, asset["name"], "-R", SELF, "--yes")
+    for release in api(f"repos/{SELF}/releases?per_page=100"):
+        if release["author"]["login"] != "github-actions[bot]":
+            continue  # made by hand
+        tag, assets = release["tag_name"], release["assets"]
+        unused = [a["name"] for a in assets if a["browser_download_url"] not in used]
+        if len(unused) == len(assets):
+            run("gh", "release", "delete", tag, "-R", SELF, "--yes", "--cleanup-tag")
+            continue
+        for name in unused:
+            run("gh", "release", "delete-asset", tag, name, "-R", SELF, "--yes")
 
 
 def sync(builds, built_dir, dry_run):
@@ -370,10 +387,13 @@ def build_target(app, previous, failed, retry, now):
     built = [v["upstream"] for v in all_versions(previous) if "built" in v["upstream"]]
     if any(b["commit"] == sha for b in built) or (failed.get(repo) == sha and not retry):
         return None
+    nightly = is_rolling(tag)
     day_ago = now - dt.timedelta(days=1)
-    if not tag and any(dt.datetime.fromisoformat(b["built"]) > day_ago for b in built):
+    if nightly and any(dt.datetime.fromisoformat(b["built"]) > day_ago for b in built):
         return None
-    return {"repo": repo, "slug": slug(repo), "tag": tag, "sha": sha}
+    return {"repo": repo, "slug": slug(repo), "tag": tag, "sha": sha,
+            "prerelease": nightly or (bool(releases) and releases[0]["prerelease"]),
+            "suffix": f"nightly.{now:%Y%m%d}" if nightly else ""}
 
 
 def plan(retry):

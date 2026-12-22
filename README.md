@@ -36,9 +36,13 @@ The name, version, bundle identifier, permissions and icon are read from the IPA
 
 ### Apps without an IPA
 
-The newest release tag is built, then the newest tag, then the default branch (at most once a day). Xcode, XcodeGen and CocoaPods projects are detected. For anything else, add `builds/<owner>.<repo>.sh`: it runs in the checkout on a macOS runner and must write the IPA to `$1`.
+The newest release tag is built, then the newest tag, then the default branch (at most once a day). Builds of the default branch are marked as nightly: the version becomes, for example, `1.2.0-nightly.20260102`, and they belong to the `nightly` track. Xcode, XcodeGen and CocoaPods projects are detected. For anything else, add `builds/<owner>.<repo>.sh`: it runs in the checkout on a macOS runner and must write the IPA to `$1`.
 
 A commit that fails to build is not tried again until upstream changes. When no macOS runner is free, the next sync tries again. To force a retry, run the Sync workflow with **retry**.
+
+### Old versions
+
+The source lists five versions per track. IPAs stored in this repository's releases are deleted once neither the current nor the previous source links to them. To remove an app, delete it from `apps.toml`: its files are deleted by the second sync after that.
 
 ## Development
 
