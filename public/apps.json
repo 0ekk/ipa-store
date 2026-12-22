@@ -40,6 +40,40 @@
       "upstream": "copymuse/iReloc"
     },
     {
+      "name": "Reloc",
+      "bundleIdentifier": "dev.reloc.ios",
+      "developerName": "Reukix",
+      "localizedDescription": "LOCATION SIMULATION DOES NOT WORK IN THIS BUILD. Upstream is discontinued and publishes no IPA, and this build from source has no MFi credentials, which the app needs to simulate a location.\n\niOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)\n\nSource code: https://github.com/Reukix/Reloc",
+      "iconURL": "https://raw.githubusercontent.com/Reukix/Reloc/HEAD/Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.0.7",
+          "buildVersion": "8",
+          "date": "2026-11-29T08:53:48Z",
+          "localizedDescription": "Built from v1.0.7 at commit 31d43fb.",
+          "downloadURL": "https://github.com/0ekk/ipa-store/releases/download/Reukix.Reloc/Reloc-1.0.7-8-baa1c3f.ipa",
+          "size": 4749304,
+          "sha256": "baa1c3fbce7022564afe8d31983ffff54b658640ef6781b213ff810dec144c60",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v1.0.7",
+            "commit": "31d43fbf108f0202c2188f699c5fa0e3b0a8bd67",
+            "prerelease": false,
+            "built": "2026-12-22T07:47:34+00:00"
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Used during location injection to keep Reloc active in the background and prevent system suspension from dropping the simulated location.",
+          "NSLocationWhenInUseUsageDescription": "Used during location injection to keep Reloc running in the background and trigger system Location Services subscription."
+        }
+      },
+      "upstream": "Reukix/Reloc"
+    },
+    {
       "name": "HentaiPark",
       "bundleIdentifier": "com.hentaipark.hentaiPark",
       "developerName": "twobirdsfly",
