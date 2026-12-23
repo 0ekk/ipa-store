@@ -48,6 +48,21 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "1.0.9",
+          "buildVersion": "10",
+          "date": "2026-12-23T18:40:19Z",
+          "localizedDescription": "**Full Changelog**: https://github.com/0ekk/Reloc/compare/v1.0.8...v1.0.9",
+          "downloadURL": "https://github.com/0ekk/Reloc/releases/download/v1.0.9/Reloc-1.0.9.ipa",
+          "size": 4755108,
+          "sha256": "7e9d554cb418d6b5a0bf9c8385f0a0e694ac7a5fc99679c38e4e5165d602c2b3",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v1.0.9",
+            "asset": 929768321,
+            "prerelease": false
+          }
+        },
+        {
           "version": "1.0.8",
           "buildVersion": "9",
           "date": "2026-12-23T16:00:09Z",
