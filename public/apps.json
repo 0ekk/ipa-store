@@ -42,25 +42,24 @@
     {
       "name": "Reloc",
       "bundleIdentifier": "dev.reloc.ios",
-      "developerName": "Reukix",
-      "localizedDescription": "LOCATION SIMULATION DOES NOT WORK IN THIS BUILD. Upstream is discontinued and publishes no IPA, and this build from source has no MFi credentials, which the app needs to simulate a location.\n\niOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)\n\nSource code: https://github.com/Reukix/Reloc",
-      "iconURL": "https://raw.githubusercontent.com/Reukix/Reloc/HEAD/Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "developerName": "0ekk",
+      "localizedDescription": "Does not work on iOS 27.4 beta or later.\n\niOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)\n\nSource code: https://github.com/0ekk/Reloc",
+      "iconURL": "https://raw.githubusercontent.com/0ekk/Reloc/HEAD/Reloc/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "category": "utilities",
       "versions": [
         {
-          "version": "1.0.7",
-          "buildVersion": "8",
-          "date": "2026-11-29T08:53:48Z",
-          "localizedDescription": "Built from v1.0.7 at commit 31d43fb.",
-          "downloadURL": "https://github.com/0ekk/ipa-store/releases/download/Reukix.Reloc/Reloc-1.0.7-8-baa1c3f.ipa",
-          "size": 4749304,
-          "sha256": "baa1c3fbce7022564afe8d31983ffff54b658640ef6781b213ff810dec144c60",
+          "version": "1.0.8",
+          "buildVersion": "9",
+          "date": "2026-12-23T16:00:09Z",
+          "localizedDescription": "**Full Changelog**: https://github.com/0ekk/Reloc/commits/v1.0.8",
+          "downloadURL": "https://github.com/0ekk/Reloc/releases/download/v1.0.8/Reloc-1.0.8.ipa",
+          "size": 4754635,
+          "sha256": "8d24f558e01c753af389a3ddffa1d325101b3860d46e11970f94d18fbc96ea73",
           "minOSVersion": "16.0",
           "upstream": {
-            "tag": "v1.0.7",
-            "commit": "31d43fbf108f0202c2188f699c5fa0e3b0a8bd67",
-            "prerelease": false,
-            "built": "2026-12-22T07:47:34+00:00"
+            "tag": "v1.0.8",
+            "asset": 928967191,
+            "prerelease": false
           }
         }
       ],
@@ -71,7 +70,7 @@
           "NSLocationWhenInUseUsageDescription": "Used during location injection to keep Reloc running in the background and trigger system Location Services subscription."
         }
       },
-      "upstream": "Reukix/Reloc"
+      "upstream": "0ekk/Reloc"
     },
     {
       "name": "HentaiPark",
@@ -546,6 +545,110 @@
         "privacy": {}
       },
       "upstream": "claration/feather"
+    },
+    {
+      "name": "LocalType",
+      "bundleIdentifier": "com.ivy.LocalType",
+      "developerName": "VenenoSix24",
+      "localizedDescription": "局域网内通过手机打字为电脑输入，旨在帮助不喜欢使用电脑键盘的人群（iOS版-需自签安装）\n\nSource code: https://github.com/VenenoSix24/localtype-ios",
+      "iconURL": "https://raw.githubusercontent.com/VenenoSix24/localtype-ios/HEAD/icon.png",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "2",
+          "date": "2026-12-18T15:34:26Z",
+          "localizedDescription": "建议搭配桌面端 `v1.3.0` 使用。\r\n\r\n## 新增与优化\r\n- **统一手动连接**：合并为单入口，支持直接输入 `#编号`、`完整 IP 地址` 及 `自定义端口`\r\n- **端口自动跟随**：桌面端切换自定义端口时，自动更新端口并重新连接\r\n- **双向解除配对**：两端任意一方取消配对时自动同步清除记录\r\n- **里程碑成就弹窗**：优化弹窗亮度与质感，新增粒子爆发与双层光环动效，支持在任意页面触发\r\n\r\n## 问题修复\r\n- 修复点击刷新探测时，在线电脑的 Wi-Fi 图标被误判变灰的问题\r\n- 修复切换或连接多台电脑时可能触发配对死循环的问题\r\n- 修复配对码输错一次后弹窗卡死无法继续重试的问题\r\n- 修复在非「连接」页面触发配对时看不到配对弹窗的问题\r\n- 修复电脑端删除设备后，本地配对记录未同步清理的问题\r\n- 修复重新连接后已设置的设备别名被清空的问题\r\n- 修复下拉控制中心或通知栏时意外断开连接的问题\r\n- 修复长按历史消息“再次发送”覆盖输入框草稿的问题\r\n- 修复发送带首尾空格的文本时空格被自动裁掉的问题\r\n- 修复连接失败后后台静默循环重连且状态未同步的问题\r\n- 修复检查更新请求超时时间过长导致界面长时间转圈的问题\r\n- 修复日均输入字数统计不准确及跨午夜未刷新今日统计的问题\r\n\r\n## What's Changed\r\n* fix(ios): resolve pairing, probe, lifecycle, and UI bugs with custom port support by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/1\r\n* chore: simplify UI copy and fix README details by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/2\r\n* fix(ios): resolve probe, celebration overlay, manual connect, and sync bugs by @VenenoSix24 in https://github.com/VenenoSix24/localtype",
+          "downloadURL": "https://github.com/VenenoSix24/localtype-ios/releases/download/v1.1.0/LocalType-v1.1.0.ipa",
+          "size": 3470682,
+          "sha256": "38bd7af065d6fcd790f758c5466d2a35913dc88ed4844e00d7be46d9248905cc",
+          "minOSVersion": "26.0",
+          "upstream": {
+            "tag": "v1.1.0",
+            "asset": 901749884,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-06-09T07:29:47Z",
+          "localizedDescription": "欢迎下载使用！🎉\r\n> [!IMPORTANT]\r\n> 买不起 Apple Developer 账号（$99/年），所以只能自签安装！\r\n> 没有 Apple Developer 账号就没有 multicast 权限，所以只能通过手动输入编号连接，不能扫描局域网设备。\r\n\r\n**Full Changelog**: https://github.com/VenenoSix24/localtype-ios/commits/v1.0.0",
+          "downloadURL": "https://github.com/VenenoSix24/localtype-ios/releases/download/v1.0.0/LocalType.ipa",
+          "size": 3439272,
+          "sha256": "aa73d4ab450ba7b91f156207e5ec41d159ba1d7000163f51cf5dc7a16240d2b8",
+          "minOSVersion": "26.0",
+          "upstream": {
+            "tag": "v1.0.0",
+            "asset": 442498246,
+            "prerelease": false
+          }
+        }
+      ],
+      "releaseChannels": [
+        {
+          "track": "stable",
+          "releases": [
+            {
+              "version": "1.1.0",
+              "buildVersion": "2",
+              "date": "2026-12-18T15:34:26Z",
+              "localizedDescription": "建议搭配桌面端 `v1.3.0` 使用。\r\n\r\n## 新增与优化\r\n- **统一手动连接**：合并为单入口，支持直接输入 `#编号`、`完整 IP 地址` 及 `自定义端口`\r\n- **端口自动跟随**：桌面端切换自定义端口时，自动更新端口并重新连接\r\n- **双向解除配对**：两端任意一方取消配对时自动同步清除记录\r\n- **里程碑成就弹窗**：优化弹窗亮度与质感，新增粒子爆发与双层光环动效，支持在任意页面触发\r\n\r\n## 问题修复\r\n- 修复点击刷新探测时，在线电脑的 Wi-Fi 图标被误判变灰的问题\r\n- 修复切换或连接多台电脑时可能触发配对死循环的问题\r\n- 修复配对码输错一次后弹窗卡死无法继续重试的问题\r\n- 修复在非「连接」页面触发配对时看不到配对弹窗的问题\r\n- 修复电脑端删除设备后，本地配对记录未同步清理的问题\r\n- 修复重新连接后已设置的设备别名被清空的问题\r\n- 修复下拉控制中心或通知栏时意外断开连接的问题\r\n- 修复长按历史消息“再次发送”覆盖输入框草稿的问题\r\n- 修复发送带首尾空格的文本时空格被自动裁掉的问题\r\n- 修复连接失败后后台静默循环重连且状态未同步的问题\r\n- 修复检查更新请求超时时间过长导致界面长时间转圈的问题\r\n- 修复日均输入字数统计不准确及跨午夜未刷新今日统计的问题\r\n\r\n## What's Changed\r\n* fix(ios): resolve pairing, probe, lifecycle, and UI bugs with custom port support by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/1\r\n* chore: simplify UI copy and fix README details by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/2\r\n* fix(ios): resolve probe, celebration overlay, manual connect, and sync bugs by @VenenoSix24 in https://github.com/VenenoSix24/localtype",
+              "downloadURL": "https://github.com/VenenoSix24/localtype-ios/releases/download/v1.1.0/LocalType-v1.1.0.ipa",
+              "size": 3470682,
+              "sha256": "38bd7af065d6fcd790f758c5466d2a35913dc88ed4844e00d7be46d9248905cc",
+              "minOSVersion": "26.0",
+              "upstream": {
+                "tag": "v1.1.0",
+                "asset": 901749884,
+                "prerelease": false
+              }
+            },
+            {
+              "version": "1.0.0",
+              "buildVersion": "1",
+              "date": "2026-06-09T07:29:47Z",
+              "localizedDescription": "欢迎下载使用！🎉\r\n> [!IMPORTANT]\r\n> 买不起 Apple Developer 账号（$99/年），所以只能自签安装！\r\n> 没有 Apple Developer 账号就没有 multicast 权限，所以只能通过手动输入编号连接，不能扫描局域网设备。\r\n\r\n**Full Changelog**: https://github.com/VenenoSix24/localtype-ios/commits/v1.0.0",
+              "downloadURL": "https://github.com/VenenoSix24/localtype-ios/releases/download/v1.0.0/LocalType.ipa",
+              "size": 3439272,
+              "sha256": "aa73d4ab450ba7b91f156207e5ec41d159ba1d7000163f51cf5dc7a16240d2b8",
+              "minOSVersion": "26.0",
+              "upstream": {
+                "tag": "v1.0.0",
+                "asset": 442498246,
+                "prerelease": false
+              }
+            }
+          ]
+        },
+        {
+          "track": "nightly",
+          "releases": [
+            {
+              "version": "1.1.0",
+              "buildVersion": "2",
+              "date": "2026-12-17T17:57:58Z",
+              "localizedDescription": "> 当前为预发布候选版本（RC），建议搭配桌面端 `v1.3.0-rc.1` 使用。\r\n\r\n## 新增与优化\r\n- **统一手动连接**：合并为单入口，支持直接输入 `#编号`、`完整 IP 地址` 及 `自定义端口`\r\n- **端口自动跟随**：桌面端切换自定义端口时，自动更新端口并重新连接\r\n- **双向解除配对**：两端任意一方取消配对时自动同步清除记录\r\n- **里程成就弹窗**：优化弹窗亮度与质感，支持在任意页面触发\r\n\r\n## 问题修复\r\n- 修复点击刷新探测时，在线电脑的 Wi-Fi 图标被误判变灰的问题\r\n- 修复切换或连接多台电脑时可能触发配对死循环的问题\r\n- 修复配对码输错一次后弹窗卡死无法继续重试的问题\r\n- 修复在非「连接」页面触发配对时看不到配对弹窗的问题\r\n- 修复电脑端删除设备后，本地配对记录未同步清理的问题\r\n- 修复重新连接后已设置的设备别名被清空的问题\r\n- 修复下拉控制中心或通知栏时意外断开连接的问题\r\n- 修复长按历史消息“再次发送”覆盖输入框草稿的问题\r\n- 修复发送带首尾空格的文本时空格被自动裁掉的问题\r\n- 修复连接失败后后台静默循环重连且状态未同步的问题\r\n- 修复检查更新请求超时时间过长导致界面长时间转圈的问题\r\n- 修复日均输入字数统计不准确及跨午夜未刷新今日统计的问题\r\n\r\n## What's Changed\r\n* fix(ios): resolve pairing, probe, lifecycle, and UI bugs with custom port support by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/1\r\n* chore: simplify UI copy and fix README details by @VenenoSix24 in https://github.com/VenenoSix24/localtype-ios/pull/2\r\n* fix(ios): resolve probe, celebration overlay, manual connect, and sync bugs by @VenenoSix24 in https://github.com/VenenoSix24/lo",
+              "downloadURL": "https://github.com/VenenoSix24/localtype-ios/releases/download/v1.1.0-rc.1/LocalType-v1.1.0-rc.1.ipa",
+              "size": 3470684,
+              "sha256": "2029d3d9b7da8fa14be9b02cb76cdc736914db38aaa1f73086b54a0ac89a3047",
+              "minOSVersion": "26.0",
+              "upstream": {
+                "tag": "v1.1.0-rc.1",
+                "asset": 897039125,
+                "prerelease": true
+              }
+            }
+          ]
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "LocalType 需要访问本地网络来发现并连接电脑端设备"
+        }
+      },
+      "upstream": "VenenoSix24/localtype-ios"
     }
   ],
   "news": []
