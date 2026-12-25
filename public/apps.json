@@ -446,6 +446,22 @@
       "versions": [
         {
           "version": "0.1.0",
+          "buildVersion": "121",
+          "date": "2026-12-25T18:04:19Z",
+          "localizedDescription": "* Replace the power state API on iOS with a general IORegistry API with API level 9\n* Fix app icons being downloaded again by every incremental update\n* Fix inconsistent wording in the Simplified Chinese translation\n* Publish a TrollStore package and move the AltStore source to swipt-packages\n* Let swiplets choose which clipboard types to read on iOS\n* Fix system paste dialogs getting stuck when reading clipboard content synced from other devices\n* Reshape the clipboard API on iOS into pasteboard.text and pasteboard.items with API level 8\n* Support images, files and all other content types in the clipboard API on iOS\n* Fix formatted text and text synced from other devices missing from clipboard reads on iOS\n* Expose the power state and Markdown views to swiplets\n* Fix clipboard content synced from other devices being treated as concealed\n* Fix crashes when JavaScript garbage collection runs during image operations\n* Run builds manually to save macOS runner time\n* Fix builds not using t",
+          "downloadURL": "https://github.com/0ekk/ipa-store/releases/download/swipt-automation.swipt/swipt-0.1.0-121-bc43428.ipa",
+          "size": 71176231,
+          "sha256": "bc434287368045991c0cce9b1dd7b86369a4cc287d00fc1a19894a76fc106ecf",
+          "minOSVersion": "16.4",
+          "upstream": {
+            "tag": "nightly",
+            "asset": 942005764,
+            "prerelease": true,
+            "commit": "b688cbd416a0614893ee88bb8558a30b8fe9c994"
+          }
+        },
+        {
+          "version": "0.1.0",
           "buildVersion": "114",
           "date": "2026-12-13T01:25:43Z",
           "localizedDescription": "* Expose Darwin notifications to swiplets and support jailbroken iOS 16.4 in the builder\n* Fix missed taps on switches on jailbroken iOS\n* Retry accessibility reads while apps start on jailbroken iOS\n* Fix stale foreground app tracking after process termination on iOS\n* Recover Bonjour advertising on iOS and macOS after registration failures\n* Fix element coordinates of apps placed in compatibility mode on iOS\n* Pre-authorize notifications on jailbroken iOS\n* Fix background assertion crash on iOS\n* Update README and deb metadata for jailbroken iOS\n* Refactor jailbroken iOS backend\n* Support jailbroken iOS down to 16.4\n* Add jailbroken iOS backend and deb packaging\n* Fix Bonjour advertisement disconnects\n* Fix tapping table cells on iOS\n* Fix iOS build tags in computer package\n* Fix dynamic imports in Swiplet extension bundles\n* Fix CLI startup without Node.js and package resolution\n* Fix Android JavaScriptCore library linking on Linux\n* Fix vertical alignment of developer command block",
