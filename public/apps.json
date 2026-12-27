@@ -96,6 +96,21 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.18.5",
+          "buildVersion": "103",
+          "date": "2026-12-27T10:14:04Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 小说阅读器新增双栏分页，左右两页连续排版，调整窗口大小后会重新分页并保留阅读位置。\n- Android 12 及以上版本可在外观设置中选择跟随系统强调色。Android 11 及以上版本可用生物识别或设备凭据解锁应用。\n- Web 端可按 Ctrl+K、⌘K 或斜杠键聚焦搜索框。\n- Android、Apple、Windows 和 Linux 可在网络设置中手动填写 HTTP 代理，留空则跟随系统。Windows 和 Linux 需要重启应用才能生效。\n\n### 改进\n\n- Android 应用内更新支持断点续传，网络中断后会自动重试。下载失败时会提示检查网络、存储空间或安装包。\n- 再次打开书库或发现页时，已缓存的封面更容易复用。浏览发现页时，后续内容会接着已加载的位置显示。\n- iPhone 各标签页分别保留导航路径，iPad 和 macOS 宽屏支持分栏设置。macOS 新增独立设置窗口和搜索、刷新快捷键。\n- Windows 可用标签页切换工作区。Linux 改进了侧栏导航、主题跟随和下载列表。手机和桌面 Web 现在共用一套主题配色。\n- Android 手机上多选收藏或下载后，批量操作会显示在屏幕底部。\n\n### 修复\n\n- 修复了 Web 与原生端互相恢复备份时，音视频播放进度和小说阅读位置可能出错的问题。已导入的错误进度不会自动更正。\n- 迁移收藏时会区分卷号和小数章节号，找不到唯一匹配的章节时保留原收藏。\n- 修复了 Windows 小说双栏自动翻页速度不准确、提前标记已读的问题。\n- Web 酒馆重新生成回答时，连接中断会保留原回答和已收到的片段。保存失败后可以重试。\n- 修复了 Android 平板切换设置时可能丢失草稿、Apple 端历史记录删除确认范围不准确的问题。\n- 删除下载时如果应用意外退出，下次启动会继续处理未完成的删除任务。Windows 和 Linux 可单独重试失败的任务。\n\n### 插件更新\n\n- 绅士漫画 0.0.11 修复了部分漫画只能阅读前三页的问题。\n\n- 红迪 0.0.18 支持粘贴 /r/社区名/ 订阅社区，与完整链接共用同一条订阅。\n- SpankBang 0.0.17 和 Hentai ASMR 0.0.7 默认展示热门内容。FC2 0.0.15 移除了原站",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.5/HentaiPark-0.18.5-103-ios-arm64-unsigned.ipa",
+          "size": 21642850,
+          "sha256": "12225165e73828e672ff32b27bf5ab323475dd8d4181fe3b6898144a8b373925",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.18.5",
+            "asset": 951572916,
+            "prerelease": false
+          }
+        },
+        {
           "version": "0.18.4",
           "buildVersion": "102",
           "date": "2026-12-26T21:14:34Z",
@@ -154,27 +169,27 @@
             "asset": 923192375,
             "prerelease": false
           }
-        },
-        {
-          "version": "0.18.0",
-          "buildVersion": "98",
-          "date": "2026-12-22T06:35:38Z",
-          "localizedDescription": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。\n\n## English\n\n### New\n\n- Native apps for iPhone, iPad and macOS let you browse sites, manage your li",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
-          "size": 20669375,
-          "sha256": "15c514a2070736e1b08d4993d26f412e4aee80a4879535982e80082184de276c",
-          "minOSVersion": "15.0",
-          "upstream": {
-            "tag": "v0.18.0",
-            "asset": 920005123,
-            "prerelease": false
-          }
         }
       ],
       "releaseChannels": [
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "0.18.5",
+              "buildVersion": "103",
+              "date": "2026-12-27T10:14:04Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 小说阅读器新增双栏分页，左右两页连续排版，调整窗口大小后会重新分页并保留阅读位置。\n- Android 12 及以上版本可在外观设置中选择跟随系统强调色。Android 11 及以上版本可用生物识别或设备凭据解锁应用。\n- Web 端可按 Ctrl+K、⌘K 或斜杠键聚焦搜索框。\n- Android、Apple、Windows 和 Linux 可在网络设置中手动填写 HTTP 代理，留空则跟随系统。Windows 和 Linux 需要重启应用才能生效。\n\n### 改进\n\n- Android 应用内更新支持断点续传，网络中断后会自动重试。下载失败时会提示检查网络、存储空间或安装包。\n- 再次打开书库或发现页时，已缓存的封面更容易复用。浏览发现页时，后续内容会接着已加载的位置显示。\n- iPhone 各标签页分别保留导航路径，iPad 和 macOS 宽屏支持分栏设置。macOS 新增独立设置窗口和搜索、刷新快捷键。\n- Windows 可用标签页切换工作区。Linux 改进了侧栏导航、主题跟随和下载列表。手机和桌面 Web 现在共用一套主题配色。\n- Android 手机上多选收藏或下载后，批量操作会显示在屏幕底部。\n\n### 修复\n\n- 修复了 Web 与原生端互相恢复备份时，音视频播放进度和小说阅读位置可能出错的问题。已导入的错误进度不会自动更正。\n- 迁移收藏时会区分卷号和小数章节号，找不到唯一匹配的章节时保留原收藏。\n- 修复了 Windows 小说双栏自动翻页速度不准确、提前标记已读的问题。\n- Web 酒馆重新生成回答时，连接中断会保留原回答和已收到的片段。保存失败后可以重试。\n- 修复了 Android 平板切换设置时可能丢失草稿、Apple 端历史记录删除确认范围不准确的问题。\n- 删除下载时如果应用意外退出，下次启动会继续处理未完成的删除任务。Windows 和 Linux 可单独重试失败的任务。\n\n### 插件更新\n\n- 绅士漫画 0.0.11 修复了部分漫画只能阅读前三页的问题。\n\n- 红迪 0.0.18 支持粘贴 /r/社区名/ 订阅社区，与完整链接共用同一条订阅。\n- SpankBang 0.0.17 和 Hentai ASMR 0.0.7 默认展示热门内容。FC2 0.0.15 移除了原站",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.5/HentaiPark-0.18.5-103-ios-arm64-unsigned.ipa",
+              "size": 21642850,
+              "sha256": "12225165e73828e672ff32b27bf5ab323475dd8d4181fe3b6898144a8b373925",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.18.5",
+                "asset": 951572916,
+                "prerelease": false
+              }
+            },
             {
               "version": "0.18.4",
               "buildVersion": "102",
@@ -232,21 +247,6 @@
               "upstream": {
                 "tag": "v0.18.1",
                 "asset": 923192375,
-                "prerelease": false
-              }
-            },
-            {
-              "version": "0.18.0",
-              "buildVersion": "98",
-              "date": "2026-12-22T06:35:38Z",
-              "localizedDescription": "## 中文\n\n### 新功能\n\n- iPhone、iPad 和 macOS 可使用原生客户端浏览站点、管理书库和阅读作品。Linux 桌面预览版提供 Ubuntu 26.04 x86_64 安装包。\n- Android、Apple、Windows 和 Web 可直接阅读本地漫画文件夹，每个子文件夹对应一本书，原文件保持只读。\n- Apple、Windows、Linux 和 Web 的站点列表可跳到指定页。Web 支持批量启停站点、调整顺序和更改发现分组。\n- Windows 和 Linux 的酒馆支持从中间消息创建分支、编辑和回滚。Web 可单独保存并导出一段会话。\n- Linux 漫画阅读器可拆分宽页、调整翻页区域，并设置灰度、反色、暖色和亮度。\n\n### 改进\n\n- 首次打开页面时，加载指示器居中显示在内容区。刷新和翻页时保留已有内容。\n- Android 短视频在拖动时继续播放，松手切换，页面停稳后再更新观看历史。\n- Android 小说可在调整字号和行距时预览排版，漫画阅读器改进了双页显示、缩放和翻页。\n- 作品详情按组展示标签。图片反搜可先裁剪图片，再选择一个或多个服务查找出处。\n- 视频拖动时可预览进度，长按加速后松手恢复原倍速。直播弹幕会避开播放控件。\n- Android 音声可从文件目录选择曲目，按字幕跳转。Web 重新打开音声时会恢复专辑曲目和时间轴。\n- 备份可用密码加密，仍可导入旧版明文备份。Web 支持通过 Docker Hub 或 GHCR 部署稳定版。\n\n### 修复\n\n- 修复 Android 漫画预加载完成后翻页或退出阅读时可能闪退的问题。\n- 修复 Android 音声开始播放后进度可能不更新的问题。\n- 修复 Windows 在收到较早的阅读进度时可能无法继续写入书库的问题，并改进收藏和历史的媒体类型识别。\n- 修复 Windows 切换分区后筛选范围和选中状态不一致的问题。\n- 修复游戏按键在隐藏控制区或窗口失去焦点后可能保持按下的问题。\n\n### 插件更新\n\n- 禁漫天堂 0.0.23 改用原站最新列表，修正后续页面的加载顺序。\n\n## English\n\n### New\n\n- Native apps for iPhone, iPad and macOS let you browse sites, manage your li",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.0/HentaiPark-0.18.0-98-ios-arm64-unsigned.ipa",
-              "size": 20669375,
-              "sha256": "15c514a2070736e1b08d4993d26f412e4aee80a4879535982e80082184de276c",
-              "minOSVersion": "15.0",
-              "upstream": {
-                "tag": "v0.18.0",
-                "asset": 920005123,
                 "prerelease": false
               }
             }
