@@ -379,51 +379,6 @@
             "asset": 858114292,
             "prerelease": false
           }
-        },
-        {
-          "version": "3.2.2",
-          "buildVersion": "1",
-          "date": "2026-11-08T22:05:57Z",
-          "localizedDescription": "- Fix Utsuro, Henge, and \"MeloCafe\"\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.1...3.2.2",
-          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.2/StikDebug-3.2.2.ipa",
-          "size": 16924687,
-          "sha256": "2f238d89ba828d41b7830e4b1bae44ee6fd04e50d3d8c0ffe15ad47bd66af170",
-          "minOSVersion": "17.4",
-          "upstream": {
-            "tag": "3.2.2",
-            "asset": 725349136,
-            "prerelease": false
-          }
-        },
-        {
-          "version": "3.2.1",
-          "buildVersion": "1",
-          "date": "2026-11-07T05:15:03Z",
-          "localizedDescription": "- More error cleanup\r\n- Chinese (Simplified) localization\r\n- Kill processes via name via url scheme\r\n- FYI- StikDebug now requires Xcode 27+\n\n## What's Changed\n* Added Chinese localization by @jlj1102 in https://github.com/StikDebug/StikDebug/pull/494\n\n## New Contributors\n* @jlj1102 made their first contribution in https://github.com/StikDebug/StikDebug/pull/494\n\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.2.0...3.2.1",
-          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.1/StikDebug-3.2.1.ipa",
-          "size": 16924629,
-          "sha256": "4c2bd5057b57f83d39ea8de4f39cf04938bea55dd3a52aa28f5e08b8580e4927",
-          "minOSVersion": "17.4",
-          "upstream": {
-            "tag": "3.2.1",
-            "asset": 719698154,
-            "prerelease": false
-          }
-        },
-        {
-          "version": "3.2.0",
-          "buildVersion": "1",
-          "date": "2026-10-30T03:02:00Z",
-          "localizedDescription": "## What's Changed\r\n* Adds on-device pairing file creation and management for the local device, as well as external devices (Apple TV included)\r\n* Error cleanup\r\n* Fixes some connection issues\r\n* Prevent stale legacy pairing files overriding fresh imports by @mvanhorn in https://github.com/StikDebug/StikDebug/pull/479\r\n* Revert \"Prevent stale legacy pairing files overriding fresh imports\" by @CelloSerenity in https://github.com/StikDebug/StikDebug/pull/486\r\n* fix: release the route when playback finishes so a new spot can be set by @OpenUmar in https://github.com/StikDebug/StikDebug/pull/490\r\n* more prob\r\n\r\n## New Contributors\r\n* @mvanhorn made their first contribution in https://github.com/StikDebug/StikDebug/pull/479\r\n* @OpenUmar made their first contribution in https://github.com/StikDebug/StikDebug/pull/490\r\n\r\n**Full Changelog**: https://github.com/StikDebug/StikDebug/compare/3.1.15...3.2.0",
-          "downloadURL": "https://github.com/StikDebug/StikDebug/releases/download/3.2.0/StikDebug-3.2.0.ipa",
-          "size": 16818331,
-          "sha256": "f3b4e1ea39a0b84ced25158c21be8f9c08965bbbe525daf5a18f199b1fc3aced",
-          "minOSVersion": "17.4",
-          "upstream": {
-            "tag": "3.2.0",
-            "asset": 690735375,
-            "prerelease": false
-          }
         }
       ],
       "appPermissions": {
