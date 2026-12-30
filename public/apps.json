@@ -635,6 +635,98 @@
         }
       },
       "upstream": "VenenoSix24/localtype-ios"
+    },
+    {
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huami1314",
+      "localizedDescription": "微信实验室：在 iPhone 上直接开关微信的灰度实验。不注入、不重签微信，也不需要越狱，改的是微信本地的实验缓存。由 huami1314 开发。\n\n微信实验室：在 iPhone 上开关微信灰度实验，不注入、不重签、不越狱\n\nSource code: https://github.com/huami1314/WCLab",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "category": "developer",
+      "versions": [
+        {
+          "version": "2.0.5",
+          "buildVersion": "12161641",
+          "date": "2026-12-16T08:43:18Z",
+          "localizedDescription": "- 修复：显式声明非空 `UILaunchScreen` 与 `UIApplicationSceneManifest`，防止部分签名工具重签后偶发全面屏上下黑边问题",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
+          "sha256": "ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.5",
+            "asset": 889514863,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.0.4",
+          "buildVersion": "12161632",
+          "date": "2026-12-16T08:33:55Z",
+          "localizedDescription": "- 新增：关于 → 沙盒里支持粘贴外部沙盒 Token（兼容 Facet / blobswap 激活助手），导入后自动持久化并在启动时生效，任意 Bundle ID 侧载均可直接读写微信容器\n- 新增：内置实验特性表更新（通话中进资料页、多人视频水平分屏、来电悬浮卡长昵称换行、收藏多选发送 / 实况图、备注页语音输入等）",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.4/WCLab_2.0.4.ipa",
+          "size": 1152477,
+          "sha256": "12fe08697985e5edf7ca491db641216946dac35a585560e89ab84fd399ecd0bf",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.4",
+            "asset": 889477425,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.0.3",
+          "buildVersion": "12121654",
+          "date": "2026-12-12T08:55:43Z",
+          "localizedDescription": "- 修复：微信容器检测顺序回到 2.0——先 LaunchServices / SpringBoardServices / LS 数据库，三条都找不到才去申请容器树逃逸兜底；27.0.1 上 0.23 秒完成，不再卡「检测中」\n- 修复：逃逸探测加了硬预算（2.5 秒）与失败后退避，任何情况下都不会把环境检测挂住",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.3/WCLab_2.0.3.ipa",
+          "size": 1138249,
+          "sha256": "46a726a023b31ea41ab761ba13cc3b08fc6b6e9166f50505464fd16e60dbc2d5",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.3",
+            "asset": 869339207,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.0.2",
+          "buildVersion": "12121642",
+          "date": "2026-12-12T08:43:15Z",
+          "localizedDescription": "- 修复：巨魔版（iOS 17）装好后界面点不动——检测环境时不再去连 siriactionsd，巨魔本来就有直接权限\n- 修复：2.0.1 在 iOS 27.0.1 上一直停在「检测中」——逃逸探测的总耗时收敛（连接失败不再每次死等 5 秒，失败即退避），不会再把检测挂住\n- 优化：`/private/var/mobile/Library` 改走 File Provider 的 `fid=<inode>`（fsgetpath 扫 inode 16），不再用 Photos 穿越（那会在第 5 层掐断连接）",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.2/WCLab_2.0.2.ipa",
+          "size": 1136932,
+          "sha256": "76313c7eb941fc5d123847f169dba98f9da3182316020b21564b00cb6e20b7eb",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.2",
+            "asset": 869304035,
+            "prerelease": false
+          }
+        },
+        {
+          "version": "2.0.1",
+          "buildVersion": "12121616",
+          "date": "2026-12-12T08:17:18Z",
+          "localizedDescription": "- 修复：iOS 27.3 RC 上找不到微信容器",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
+          "size": 1136433,
+          "sha256": "f15c486fd3a71039568c95bdd80b3f78cae399d91a8e579e8562badf8cd41b6b",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.1",
+            "asset": 869229198,
+            "prerelease": false
+          }
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {}
+      },
+      "upstream": "huami1314/WCLab"
     }
   ],
   "news": []
