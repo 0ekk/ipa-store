@@ -37,3 +37,9 @@ icon = "https://raw.githubusercontent.com/claration/feather/HEAD/Feather/Resourc
 
 [[app]]
 repo = "VenenoSix24/localtype-ios"
+
+[[app]]
+repo = "huami1314/WCLab"
+note = "微信实验室：在 iPhone 上直接开关微信的灰度实验。不注入、不重签微信，也不需要越狱，改的是微信本地的实验缓存。由 huami1314 开发。"
+icon = "https://raw.githubusercontent.com/huami1314/WCLab/HEAD/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+category = "developer"
