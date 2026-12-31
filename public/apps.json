@@ -96,6 +96,21 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.20.0",
+          "buildVersion": "109",
+          "date": "2026-12-31T19:03:11Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 在设置页搜索功能名称，点击结果即可跳到对应设置。\n- Apple、Windows 和 Linux 可在设置中检查软件更新，下载适用的安装包。Windows 便携版更新会保留数据目录，macOS 新增 PKG 安装包。\n- Web 可提醒软件和插件更新。管理员配置宿主机升级任务后，可从网页发起升级，服务会暂停并备份数据。\n- Android 和 Apple 设备可批量检测所选站点，按结果筛选并手动停用。Apple 设备也可以从仓库批量审阅和安装站点。\n- 点击短视频卡片即可从所选视频开始播放。默认循环当前视频，打开“自动连播”后按列表顺序播放。短剧支持上下滑动切集。\n- Linux 阅读器支持章内搜索、分页翻阅和从当前位置朗读，在线阅读和离线阅读都能从目录切章。\n- Web 服务端可在“隐私与安全”中设置实例账号和密码，在“网络”中调整代理、自定义 DoH 和内网模型访问权限。\n\n### 改进\n\n- Web 端从下载列表打开作品时，可在已下载的章节间切换，查看离线字幕并从上次的位置继续播放。\n- Windows 和 Linux 可调整双击快进或快退的秒数和长按播放倍速。Windows 支持在图文详情中连续浏览图片和视频。\n- 双页阅读漫画时，宽页可以独占一屏。Apple、Windows 和 Linux 的本地漫画阅读也支持双页显示。\n- Windows 发现页和站点页可更早显示首批作品。鼠标停在横向列表上时，滚轮上下滚动页面，按住 Shift 再滚动可横移列表。\n- Windows 支持按标签页记录返回与前进，侧栏将“发现”与“全部域”分开，发现页筛选条和域标签支持按窗口宽度换行与翻页。\n- 优化各端首页和站点列表的分页加载与导航布局，Linux 普通浏览支持滚动自动加载，打开设置时不再自动聚焦搜索框。\n- Windows 漫画阅读器可用工具栏或 Ctrl 加滚轮缩放，点击百分比恢复原始大小。\n- 酒馆可连接可信内网中的模型服务。使用 HTTP 时不能发送 API 密钥，对话内容会以明文传输。\n- 漫画导出会缩短过长的文件名，保留已有的同名文件。导出失败时会提示检查存储空间、写入权限或下载内容。\n\n### 修复\n\n- 修复了从本地文件安装站点插件后，恢复备份时可能误报文件无效的问题。\n- 修复了漫画末页仅预加载或加载失败时，章节可能",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+          "size": 23413798,
+          "sha256": "5caf7ab2f7119016a7338b8307eb771ea31a8b2678323a029e7ed7bfb40bc0ea",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.20.0",
+            "asset": 979724738,
+            "prerelease": false
+          }
+        },
+        {
           "version": "0.19.2",
           "buildVersion": "107",
           "date": "2026-12-31T02:48:13Z",
@@ -154,27 +169,27 @@
             "asset": 953962674,
             "prerelease": false
           }
-        },
-        {
-          "version": "0.18.5",
-          "buildVersion": "103",
-          "date": "2026-12-27T10:14:04Z",
-          "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 小说阅读器新增双栏分页，左右两页连续排版，调整窗口大小后会重新分页并保留阅读位置。\n- Android 12 及以上版本可在外观设置中选择跟随系统强调色。Android 11 及以上版本可用生物识别或设备凭据解锁应用。\n- Web 端可按 Ctrl+K、⌘K 或斜杠键聚焦搜索框。\n- Android、Apple、Windows 和 Linux 可在网络设置中手动填写 HTTP 代理，留空则跟随系统。Windows 和 Linux 需要重启应用才能生效。\n\n### 改进\n\n- Android 应用内更新支持断点续传，网络中断后会自动重试。下载失败时会提示检查网络、存储空间或安装包。\n- 再次打开书库或发现页时，已缓存的封面更容易复用。浏览发现页时，后续内容会接着已加载的位置显示。\n- iPhone 各标签页分别保留导航路径，iPad 和 macOS 宽屏支持分栏设置。macOS 新增独立设置窗口和搜索、刷新快捷键。\n- Windows 可用标签页切换工作区。Linux 改进了侧栏导航、主题跟随和下载列表。手机和桌面 Web 现在共用一套主题配色。\n- Android 手机上多选收藏或下载后，批量操作会显示在屏幕底部。\n\n### 修复\n\n- 修复了 Web 与原生端互相恢复备份时，音视频播放进度和小说阅读位置可能出错的问题。已导入的错误进度不会自动更正。\n- 迁移收藏时会区分卷号和小数章节号，找不到唯一匹配的章节时保留原收藏。\n- 修复了 Windows 小说双栏自动翻页速度不准确、提前标记已读的问题。\n- Web 酒馆重新生成回答时，连接中断会保留原回答和已收到的片段。保存失败后可以重试。\n- 修复了 Android 平板切换设置时可能丢失草稿、Apple 端历史记录删除确认范围不准确的问题。\n- 删除下载时如果应用意外退出，下次启动会继续处理未完成的删除任务。Windows 和 Linux 可单独重试失败的任务。\n\n### 插件更新\n\n- 绅士漫画 0.0.11 修复了部分漫画只能阅读前三页的问题。\n\n- 红迪 0.0.18 支持粘贴 /r/社区名/ 订阅社区，与完整链接共用同一条订阅。\n- SpankBang 0.0.17 和 Hentai ASMR 0.0.7 默认展示热门内容。FC2 0.0.15 移除了原站",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.5/HentaiPark-0.18.5-103-ios-arm64-unsigned.ipa",
-          "size": 21642850,
-          "sha256": "12225165e73828e672ff32b27bf5ab323475dd8d4181fe3b6898144a8b373925",
-          "minOSVersion": "15.0",
-          "upstream": {
-            "tag": "v0.18.5",
-            "asset": 951572916,
-            "prerelease": false
-          }
         }
       ],
       "releaseChannels": [
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "0.20.0",
+              "buildVersion": "109",
+              "date": "2026-12-31T19:03:11Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- 在设置页搜索功能名称，点击结果即可跳到对应设置。\n- Apple、Windows 和 Linux 可在设置中检查软件更新，下载适用的安装包。Windows 便携版更新会保留数据目录，macOS 新增 PKG 安装包。\n- Web 可提醒软件和插件更新。管理员配置宿主机升级任务后，可从网页发起升级，服务会暂停并备份数据。\n- Android 和 Apple 设备可批量检测所选站点，按结果筛选并手动停用。Apple 设备也可以从仓库批量审阅和安装站点。\n- 点击短视频卡片即可从所选视频开始播放。默认循环当前视频，打开“自动连播”后按列表顺序播放。短剧支持上下滑动切集。\n- Linux 阅读器支持章内搜索、分页翻阅和从当前位置朗读，在线阅读和离线阅读都能从目录切章。\n- Web 服务端可在“隐私与安全”中设置实例账号和密码，在“网络”中调整代理、自定义 DoH 和内网模型访问权限。\n\n### 改进\n\n- Web 端从下载列表打开作品时，可在已下载的章节间切换，查看离线字幕并从上次的位置继续播放。\n- Windows 和 Linux 可调整双击快进或快退的秒数和长按播放倍速。Windows 支持在图文详情中连续浏览图片和视频。\n- 双页阅读漫画时，宽页可以独占一屏。Apple、Windows 和 Linux 的本地漫画阅读也支持双页显示。\n- Windows 发现页和站点页可更早显示首批作品。鼠标停在横向列表上时，滚轮上下滚动页面，按住 Shift 再滚动可横移列表。\n- Windows 支持按标签页记录返回与前进，侧栏将“发现”与“全部域”分开，发现页筛选条和域标签支持按窗口宽度换行与翻页。\n- 优化各端首页和站点列表的分页加载与导航布局，Linux 普通浏览支持滚动自动加载，打开设置时不再自动聚焦搜索框。\n- Windows 漫画阅读器可用工具栏或 Ctrl 加滚轮缩放，点击百分比恢复原始大小。\n- 酒馆可连接可信内网中的模型服务。使用 HTTP 时不能发送 API 密钥，对话内容会以明文传输。\n- 漫画导出会缩短过长的文件名，保留已有的同名文件。导出失败时会提示检查存储空间、写入权限或下载内容。\n\n### 修复\n\n- 修复了从本地文件安装站点插件后，恢复备份时可能误报文件无效的问题。\n- 修复了漫画末页仅预加载或加载失败时，章节可能",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.20.0/HentaiPark-0.20.0-109-ios-arm64-unsigned.ipa",
+              "size": 23413798,
+              "sha256": "5caf7ab2f7119016a7338b8307eb771ea31a8b2678323a029e7ed7bfb40bc0ea",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.20.0",
+                "asset": 979724738,
+                "prerelease": false
+              }
+            },
             {
               "version": "0.19.2",
               "buildVersion": "107",
@@ -232,21 +247,6 @@
               "upstream": {
                 "tag": "v0.18.6",
                 "asset": 953962674,
-                "prerelease": false
-              }
-            },
-            {
-              "version": "0.18.5",
-              "buildVersion": "103",
-              "date": "2026-12-27T10:14:04Z",
-              "localizedDescription": "## 中文\n\n### 新功能\n\n- Windows 小说阅读器新增双栏分页，左右两页连续排版，调整窗口大小后会重新分页并保留阅读位置。\n- Android 12 及以上版本可在外观设置中选择跟随系统强调色。Android 11 及以上版本可用生物识别或设备凭据解锁应用。\n- Web 端可按 Ctrl+K、⌘K 或斜杠键聚焦搜索框。\n- Android、Apple、Windows 和 Linux 可在网络设置中手动填写 HTTP 代理，留空则跟随系统。Windows 和 Linux 需要重启应用才能生效。\n\n### 改进\n\n- Android 应用内更新支持断点续传，网络中断后会自动重试。下载失败时会提示检查网络、存储空间或安装包。\n- 再次打开书库或发现页时，已缓存的封面更容易复用。浏览发现页时，后续内容会接着已加载的位置显示。\n- iPhone 各标签页分别保留导航路径，iPad 和 macOS 宽屏支持分栏设置。macOS 新增独立设置窗口和搜索、刷新快捷键。\n- Windows 可用标签页切换工作区。Linux 改进了侧栏导航、主题跟随和下载列表。手机和桌面 Web 现在共用一套主题配色。\n- Android 手机上多选收藏或下载后，批量操作会显示在屏幕底部。\n\n### 修复\n\n- 修复了 Web 与原生端互相恢复备份时，音视频播放进度和小说阅读位置可能出错的问题。已导入的错误进度不会自动更正。\n- 迁移收藏时会区分卷号和小数章节号，找不到唯一匹配的章节时保留原收藏。\n- 修复了 Windows 小说双栏自动翻页速度不准确、提前标记已读的问题。\n- Web 酒馆重新生成回答时，连接中断会保留原回答和已收到的片段。保存失败后可以重试。\n- 修复了 Android 平板切换设置时可能丢失草稿、Apple 端历史记录删除确认范围不准确的问题。\n- 删除下载时如果应用意外退出，下次启动会继续处理未完成的删除任务。Windows 和 Linux 可单独重试失败的任务。\n\n### 插件更新\n\n- 绅士漫画 0.0.11 修复了部分漫画只能阅读前三页的问题。\n\n- 红迪 0.0.18 支持粘贴 /r/社区名/ 订阅社区，与完整链接共用同一条订阅。\n- SpankBang 0.0.17 和 Hentai ASMR 0.0.7 默认展示热门内容。FC2 0.0.15 移除了原站",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.5/HentaiPark-0.18.5-103-ios-arm64-unsigned.ipa",
-              "size": 21642850,
-              "sha256": "12225165e73828e672ff32b27bf5ab323475dd8d4181fe3b6898144a8b373925",
-              "minOSVersion": "15.0",
-              "upstream": {
-                "tag": "v0.18.5",
-                "asset": 951572916,
                 "prerelease": false
               }
             }
@@ -337,6 +337,7 @@
         "entitlements": [],
         "privacy": {
           "NSFaceIDUsageDescription": "Authenticate to unlock HentaiPark.",
+          "NSLocalNetworkUsageDescription": "Connect to the AI service you configured on your local network.",
           "NSPhotoLibraryAddUsageDescription": "Save the selected page to your photo library."
         }
       },
@@ -645,6 +646,21 @@
       "category": "developer",
       "versions": [
         {
+          "version": "2.0.6",
+          "buildVersion": "12311621",
+          "date": "2026-12-31T08:22:18Z",
+          "localizedDescription": "- 新增：实验配置里的「恢复官方配置」——灰度改乱后，一键删除微信下发的实验缓存，让微信重新拉取；删除前自动备份，免打扰设置不受影响\n- 说明：操作前请先彻底退出微信；重新下发的时间由微信服务器决定，不一定立刻恢复",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.6/WCLab_2.0.6.ipa",
+          "size": 1164982,
+          "sha256": "3b75ba9a8648f979f6c32844c1c357cc1a65bd28c6f99c975c1eb6b6003932e7",
+          "minOSVersion": "16.0",
+          "upstream": {
+            "tag": "v2.0.6",
+            "asset": 976849899,
+            "prerelease": false
+          }
+        },
+        {
           "version": "2.0.5",
           "buildVersion": "12161641",
           "date": "2026-12-16T08:43:18Z",
@@ -701,21 +717,6 @@
           "upstream": {
             "tag": "v2.0.2",
             "asset": 869304035,
-            "prerelease": false
-          }
-        },
-        {
-          "version": "2.0.1",
-          "buildVersion": "12121616",
-          "date": "2026-12-12T08:17:18Z",
-          "localizedDescription": "- 修复：iOS 27.3 RC 上找不到微信容器",
-          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.1/WCLab_2.0.1.ipa",
-          "size": 1136433,
-          "sha256": "f15c486fd3a71039568c95bdd80b3f78cae399d91a8e579e8562badf8cd41b6b",
-          "minOSVersion": "16.0",
-          "upstream": {
-            "tag": "v2.0.1",
-            "asset": 869229198,
             "prerelease": false
           }
         }
