@@ -96,6 +96,21 @@
       "category": "entertainment",
       "versions": [
         {
+          "version": "0.19.2",
+          "buildVersion": "107",
+          "date": "2026-12-31T02:48:13Z",
+          "localizedDescription": "## 中文\n\n### 新功能\n\n- 最近的收藏和屏蔽操作可以逐项撤销。连续操作多部作品时，也可以一次撤销整组更改。\n- Android 和 Linux 恢复备份前可先预览内容，确认哪些数据会合并、哪些设置和站点登录状态可能被替换。\n- Android 支持从仓库批量安装站点。可以按分类和关键词筛选，安装前统一核对版本和访问范围。\n- Web 服务端可同时开放 HTTPS 代理和可信局域网 HTTP 直连。两个入口共用书库，分别登录和退出。\n\n### 改进\n\n- 内容翻译会保留已完成的译文，重新打开时可以直接阅读。小说按阅读位置逐段翻译，网络中断时仍可阅读原文。无痕模式不会保存新译文。\n- 以图搜图时可以拖动选区或输入四条边界的像素值，上传前能更精确地裁剪图片。\n- 聚合搜索可以单独重试加载失败的站点。添加订阅时会根据站点和订阅类型提示应填写的内容。\n- 调整了作品详情页的阅读、播放和目录入口，窄屏和大字号下更容易找到常用操作。\n- Apple 设备开启隐私遮罩后，弹窗也会随主窗口隐藏内容。返回书库时更容易回到上次浏览的位置。\n- 酒馆回复保存失败时可以重试或复制未保存的内容。生成会话摘要时可以选择纳入最近多少条消息。\n\n### 修复\n\n- 修复了在一个窗口确认删除历史记录时，另一个窗口刚更新的进度也可能被删除的问题。\n- 修复了小说译文与原文字数不同时，切换显示语言后阅读位置可能偏移的问题。\n- 修复了 Apple 设备在短视频列表加载下一页时点击下一条，加载完成后仍停留在原视频的问题。\n- 修复了 Apple 设备完成站点验证后，应用仍可能提示验证未完成的问题。\n\n### 插件更新\n\n- MissAV 0.0.20 改用 missav.live 为主站，保留 missav.ai 作为备用站，兼容两个域名的作品链接。\n\n## English\n\n### New\n\n- You can undo recent changes to favorites and blocked items individually or undo a group of changes made in quick succession.\n- On Android and Linux, preview a backup before restoring it to see which data ",
+          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+          "size": 22833955,
+          "sha256": "05744474aa1f91e972c18ecee0b795bcd05594d26cb5045036d18ceb005c52d7",
+          "minOSVersion": "15.0",
+          "upstream": {
+            "tag": "v0.19.2",
+            "asset": 975527882,
+            "prerelease": false
+          }
+        },
+        {
           "version": "0.19.1",
           "buildVersion": "106",
           "date": "2026-12-29T12:39:21Z",
@@ -154,27 +169,27 @@
             "asset": 951572916,
             "prerelease": false
           }
-        },
-        {
-          "version": "0.18.4",
-          "buildVersion": "102",
-          "date": "2026-12-26T21:14:34Z",
-          "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 站点列表和搜索结果会显示当前页码。点按页码即可跳到指定页，加载下一页时仍能看到正在浏览的页码。\n- 站点自动验证时会显示当前步骤，方便区分人机验证、站点确认和重新加载。\n\n### 改进\n\n- 从作品列表打开详情或返回列表时，已加载的封面可以直接复用。清理缓存空间时会优先保留近期看过的封面。\n- 向后跳页时可从已加载的位置继续，减少重复等待。Android 和 Web 还可以直接定位到已加载的页面。\n\n### 修复\n\n- 修复 Android 站点列表、书库和历史记录有时无法完全回到顶部的问题。\n\n### 插件更新\n\n- PixiBB 0.0.12 加快了推荐列表的首次加载和翻页速度。\n\n## English\n\n### New\n\n- Android now shows the current page in site listings and search results. Tap the page number to jump to another page. The number stays visible while the next page loads.\n- Automatic site verification now shows which step is in progress, including human verification, site confirmation and reloading content.\n\n### Improvements\n\n- Lists and detail pages reuse loaded covers when you open a work or return to the list. Recently viewed covers get priority when the cache fills up.\n- Forward jumps can resume from the last loaded page. Android and Web can also jump directly to pages already on screen or in the loaded list.\n\n### Fixes\n\n- Fixed an issue on And",
-          "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.4/HentaiPark-0.18.4-102-ios-arm64-unsigned.ipa",
-          "size": 21482863,
-          "sha256": "3fed10aab9678bf5101fd6c3b6fa8a4a5d0243814d7b98ad27a5c0f453464cb4",
-          "minOSVersion": "15.0",
-          "upstream": {
-            "tag": "v0.18.4",
-            "asset": 948655221,
-            "prerelease": false
-          }
         }
       ],
       "releaseChannels": [
         {
           "track": "stable",
           "releases": [
+            {
+              "version": "0.19.2",
+              "buildVersion": "107",
+              "date": "2026-12-31T02:48:13Z",
+              "localizedDescription": "## 中文\n\n### 新功能\n\n- 最近的收藏和屏蔽操作可以逐项撤销。连续操作多部作品时，也可以一次撤销整组更改。\n- Android 和 Linux 恢复备份前可先预览内容，确认哪些数据会合并、哪些设置和站点登录状态可能被替换。\n- Android 支持从仓库批量安装站点。可以按分类和关键词筛选，安装前统一核对版本和访问范围。\n- Web 服务端可同时开放 HTTPS 代理和可信局域网 HTTP 直连。两个入口共用书库，分别登录和退出。\n\n### 改进\n\n- 内容翻译会保留已完成的译文，重新打开时可以直接阅读。小说按阅读位置逐段翻译，网络中断时仍可阅读原文。无痕模式不会保存新译文。\n- 以图搜图时可以拖动选区或输入四条边界的像素值，上传前能更精确地裁剪图片。\n- 聚合搜索可以单独重试加载失败的站点。添加订阅时会根据站点和订阅类型提示应填写的内容。\n- 调整了作品详情页的阅读、播放和目录入口，窄屏和大字号下更容易找到常用操作。\n- Apple 设备开启隐私遮罩后，弹窗也会随主窗口隐藏内容。返回书库时更容易回到上次浏览的位置。\n- 酒馆回复保存失败时可以重试或复制未保存的内容。生成会话摘要时可以选择纳入最近多少条消息。\n\n### 修复\n\n- 修复了在一个窗口确认删除历史记录时，另一个窗口刚更新的进度也可能被删除的问题。\n- 修复了小说译文与原文字数不同时，切换显示语言后阅读位置可能偏移的问题。\n- 修复了 Apple 设备在短视频列表加载下一页时点击下一条，加载完成后仍停留在原视频的问题。\n- 修复了 Apple 设备完成站点验证后，应用仍可能提示验证未完成的问题。\n\n### 插件更新\n\n- MissAV 0.0.20 改用 missav.live 为主站，保留 missav.ai 作为备用站，兼容两个域名的作品链接。\n\n## English\n\n### New\n\n- You can undo recent changes to favorites and blocked items individually or undo a group of changes made in quick succession.\n- On Android and Linux, preview a backup before restoring it to see which data ",
+              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.19.2/HentaiPark-0.19.2-107-ios-arm64-unsigned.ipa",
+              "size": 22833955,
+              "sha256": "05744474aa1f91e972c18ecee0b795bcd05594d26cb5045036d18ceb005c52d7",
+              "minOSVersion": "15.0",
+              "upstream": {
+                "tag": "v0.19.2",
+                "asset": 975527882,
+                "prerelease": false
+              }
+            },
             {
               "version": "0.19.1",
               "buildVersion": "106",
@@ -232,21 +247,6 @@
               "upstream": {
                 "tag": "v0.18.5",
                 "asset": 951572916,
-                "prerelease": false
-              }
-            },
-            {
-              "version": "0.18.4",
-              "buildVersion": "102",
-              "date": "2026-12-26T21:14:34Z",
-              "localizedDescription": "## 中文\n\n### 新功能\n\n- Android 站点列表和搜索结果会显示当前页码。点按页码即可跳到指定页，加载下一页时仍能看到正在浏览的页码。\n- 站点自动验证时会显示当前步骤，方便区分人机验证、站点确认和重新加载。\n\n### 改进\n\n- 从作品列表打开详情或返回列表时，已加载的封面可以直接复用。清理缓存空间时会优先保留近期看过的封面。\n- 向后跳页时可从已加载的位置继续，减少重复等待。Android 和 Web 还可以直接定位到已加载的页面。\n\n### 修复\n\n- 修复 Android 站点列表、书库和历史记录有时无法完全回到顶部的问题。\n\n### 插件更新\n\n- PixiBB 0.0.12 加快了推荐列表的首次加载和翻页速度。\n\n## English\n\n### New\n\n- Android now shows the current page in site listings and search results. Tap the page number to jump to another page. The number stays visible while the next page loads.\n- Automatic site verification now shows which step is in progress, including human verification, site confirmation and reloading content.\n\n### Improvements\n\n- Lists and detail pages reuse loaded covers when you open a work or return to the list. Recently viewed covers get priority when the cache fills up.\n- Forward jumps can resume from the last loaded page. Android and Web can also jump directly to pages already on screen or in the loaded list.\n\n### Fixes\n\n- Fixed an issue on And",
-              "downloadURL": "https://github.com/twobirdsfly/Hentai-Park/releases/download/v0.18.4/HentaiPark-0.18.4-102-ios-arm64-unsigned.ipa",
-              "size": 21482863,
-              "sha256": "3fed10aab9678bf5101fd6c3b6fa8a4a5d0243814d7b98ad27a5c0f453464cb4",
-              "minOSVersion": "15.0",
-              "upstream": {
-                "tag": "v0.18.4",
-                "asset": 948655221,
                 "prerelease": false
               }
             }
